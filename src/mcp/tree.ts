@@ -86,10 +86,18 @@ function fileSource(fd: number, size: number): ZipSource {
   };
 }
 
+/**
+ * heap_size_limit also counts the young generation, which holds only short-lived objects: about 48 MB on Node 22
+ * and 23, 192 MB on Node 24 (measured with --max-old-space-size=64: limits of 112 MB and 256 MB). A tree has to fit
+ * in what is left after that and after what is already in use, so the largest reservation seen is subtracted.
+ */
+const YOUNG_GENERATION_RESERVE = 192 * 1024 * 1024;
+
 function refuseIfTooBigForMemory(name: string, bytes: number) {
-  const limit = getHeapStatistics().heap_size_limit;
+  const h = getHeapStatistics();
+  const limit = Math.max(0, h.heap_size_limit - YOUNG_GENERATION_RESERVE - h.used_heap_size);
   if (bytes * HEAP_BYTES_PER_FILE_BYTE <= limit) return;
-  throw new OpenError(`${name} holds a ${mb(bytes)} family tree, which is more than this computer's memory allows the extension to load (about ${mb(Math.floor(limit / HEAP_BYTES_PER_FILE_BYTE))}). Export a smaller branch of the tree from your genealogy program and choose that file.`);
+  throw new OpenError(`${name} holds a ${mb(bytes)} family tree, which is more than this computer's memory allows the extension to load${limit / HEAP_BYTES_PER_FILE_BYTE >= 1024 * 1024 ? ` (about ${mb(Math.floor(limit / HEAP_BYTES_PER_FILE_BYTE))})` : ''}. Export a smaller branch of the tree from your genealogy program and choose that file.`);
 }
 
 function openDatabase(path: string, name: string): Db {

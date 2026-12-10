@@ -272,6 +272,6 @@ test('a tree too large for the memory the process was given is refused, not left
   const r = await c.callTool({ name: 'search_people', arguments: { query: 'Sullivan' } }).catch((err) => { throw new Error(`${err.message}\nserver stderr:\n${stderr.slice(-2000)}`); });
   const e = (r.structuredContent as any).error;
   assert.equal(e.code, 'no_database');
-  assert.match(e.message, /^large\.ged holds a [\d.]+ MB family tree, which is more than this computer's memory allows the extension to load \(about [\d.]+ MB\)\. Export a smaller branch/);
+  assert.match(e.message, /^large\.ged holds a [\d.]+ MB family tree, which is more than this computer's memory allows the extension to load( \(about [\d.]+ MB\))?\. Export a smaller branch/);
   assert.doesNotMatch(stderr, /heap out of memory/);
 });
