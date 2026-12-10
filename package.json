@@ -1,6 +1,6 @@
 {
   "name": "recordsift",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-first genealogy app: open a GEDCOM file and see which facts cite a source, which conflict and which dates cannot be right. Runs on your computer or in a browser tab; nothing is uploaded.",
   "license": "MIT",
   "author": "esbuilds (https://github.com/esbuilds)",

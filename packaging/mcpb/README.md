@@ -39,7 +39,7 @@ As done in Claude Desktop 6.28899.6 for macOS on 10 December 2026:
 
 | Setting | Type | Default | Effect |
 | --- | --- | --- | --- |
-| Family tree file | file, required | none | Passed to the server as `RECORDSIFT_DB`. A `.ged` or `.zip` export is imported into an in-memory database shortly after the extension starts (on the first tool call, or 1.5 s after Claude connects; about 7 s for 100,000 people on the packaged bundle), so the extension works without the app. It is a snapshot: turn the extension off and on to load a newer export. The app's `recordsift.db` is also accepted and opened read-only. The chosen file is never written, and nothing is written to disk. A file with no people in it is refused with a `no_database` error that says what to pick. |
+| Family tree file | file, required | none | Passed to the server as `RECORDSIFT_DB`. A `.ged` or `.zip` export is imported into an in-memory database when Claude first calls a tool (about 7 s for 100,000 people on the packaged bundle; Claude Desktop keeps two copies of the server running, and only a copy that is asked reads the file), so the extension works without the app. It is a snapshot: turn the extension off and on to load a newer export. The app's `recordsift.db` is also accepted and opened read-only. The chosen file is never written, and nothing is written to disk. A file with no people in it is refused with a `no_database` error that says what to pick. |
 | Include possibly-living people | boolean | off | Passed as `RECORDSIFT_INCLUDE_LIVING`. Only `true`, `1`, `yes` or `on` turn it on; anything else, including an unfilled placeholder, leaves people withheld. |
 
 ## Privacy

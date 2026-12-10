@@ -33,7 +33,7 @@ There are three ways to use Recordsift, and they differ in where your data goes.
 
 ## Status
 
-This is a first public release, version 0.1.0.
+This is an early public release (0.1).
 
 - Import compatibility was checked with synthetic files modelled on each program's documented format, not with real exports. See [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 - The browser build was tested in Chromium and in Playwright's WebKit. Firefox and Safari on a real device were not tested.

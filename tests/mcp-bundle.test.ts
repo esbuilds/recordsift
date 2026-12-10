@@ -191,16 +191,17 @@ test('a file that is not a family tree is a structured error that says what to p
 
 // The cases below run the shipped bundle against what a stranger is likely to choose. tests/mcp-tree.test.ts
 // covers the full list in-process; these confirm the packaged server behaves the same.
-test('the server answers the handshake before it reads the tree, then reads it without being asked', async () => {
+test('the server answers the handshake at once and reads the tree only when a tool is first called', async () => {
+  // Claude Desktop keeps more than one copy of the server running; a copy that is never asked must not hold the tree.
   const ged = join(dir, 'warm.ged');
   writeFileSync(ged, readFileSync(new URL('../fixtures/demo.ged', import.meta.url)));
   stderr = '';
   const c = await launch({ tree_file: ged, include_living: false });
   await c.listTools();
   assert.match(stderr, /ready \(file: .*warm\.ged/);
-  assert.doesNotMatch(stderr, /read warm\.ged into memory/, 'connecting and listing tools did not wait for the import');
-  // No tool call: the import starts on its own a moment after the handshake.
-  for (let i = 0; i < 100 && !/read warm\.ged into memory/.test(stderr); i++) await new Promise((r) => setTimeout(r, 100));
+  await new Promise((r) => setTimeout(r, 2000));
+  assert.doesNotMatch(stderr, /read warm\.ged into memory/, 'connected and idle: nothing read yet');
+  assert.equal((await call(c, 'search_people', { query: 'Sullivan' })).isError, false);
   assert.match(stderr, /read warm\.ged into memory/);
 });
 
