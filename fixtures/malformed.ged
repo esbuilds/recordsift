@@ -1,0 +1,36 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @A@ INDI
+1 NAME Loop /One/
+1 FAMC @FA@
+1 FAMS @FB@
+0 @B@ INDI
+1 NAME Loop /Two/
+1 FAMC @FB@
+1 FAMS @FA@
+0 @FA@ FAM
+1 HUSB @B@
+1 CHIL @A@
+0 @FB@ FAM
+1 HUSB @A@
+1 CHIL @B@
+0 @C@ INDI
+1 NAME Dangling /Refs/
+1 FAMC @NOPE@
+1 BIRT
+2 DATE 31 FEB 1900
+2 SOUR @MISSING@
+1 NOTE @N404@
+this line is not gedcom
+0 @C@ INDI
+1 NAME Duplicate /Xref/
+4 NOTE level jump
+0 @D@ INDI
+1 NAME Unknown /Dates/
+1 BIRT
+2 DATE @#DJULIAN@ 1700
+1 DEAT
+2 DATE INT 1760 (the hard winter)
+0 TRLR

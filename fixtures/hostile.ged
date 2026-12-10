@@ -1,0 +1,16 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Evil <b>Bold</b> /Name/
+1 BIRT
+2 DATE 1900
+2 PLAC Quuxville<img src=x onerror="window.__xss=1">, Freedonia
+3 MAP
+4 LATI N10.0
+4 LONG E10.0
+1 EVEN
+2 TYPE Arrested in Cork
+2 DATE 1920
+0 TRLR

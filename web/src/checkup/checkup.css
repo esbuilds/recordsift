@@ -1,0 +1,96 @@
+/* Tree checkup and review marks. Uses the tokens from styles.css; defines none. */
+
+.checkup { display: flex; flex-direction: column; gap: 28px; max-width: 920px; padding-bottom: 32px; }
+
+/* ---------- headline ---------- */
+.ck-kicker { margin: 0 0 4px; font-size: 12.5px; color: var(--muted); }
+.ck-headline { font-size: 24px; letter-spacing: -0.025em; line-height: 1.2; margin: 0; max-width: 28ch; font-variant-numeric: tabular-nums; }
+.ck-figures { flex-wrap: wrap; row-gap: 14px; margin-top: 18px; }
+.ck-of { font: 400 12px var(--mono); color: var(--muted); letter-spacing: 0; }
+.ck-how { margin-top: 16px; }
+.ck-how > summary { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; color: var(--text-2); padding: 4px 0; }
+.ck-how ul { margin: 6px 0 0; padding-left: 18px; color: var(--text-2); max-width: 78ch; }
+.ck-how li + li { margin-top: 4px; }
+
+/* ---------- shared bits ---------- */
+.ck-note { margin: 8px 0 10px; max-width: 78ch; }
+.ck-check { display: inline-flex; align-items: center; gap: 7px; min-height: 26px; font-size: 13px; color: var(--text-2); cursor: pointer; }
+.checkup table th[scope='row'] { box-shadow: none; font-size: 13px; color: var(--text); font-weight: 500; white-space: nowrap; }
+.checkup tbody tr + tr > * { box-shadow: inset 0 1px 0 var(--line); }
+.ck-none { color: var(--warn); font-size: 12.5px; }
+.ck-act { text-align: right; white-space: nowrap; }
+
+/* ---------- home person and generations ---------- */
+.ck-home { margin-bottom: 12px; }
+.ck-home p { margin-bottom: 8px; max-width: 70ch; }
+.ck-home p svg { width: 15px; height: 15px; color: var(--muted); vertical-align: -2px; margin-right: 2px; }
+.ck-picker { margin-top: 10px; }
+.ck-picks { display: grid; gap: 2px; margin: -4px 0 8px; max-width: 62ch; }
+.ck-pick {
+  display: flex; flex-direction: column; gap: 1px; width: 100%; min-height: 26px; text-align: left; padding: 7px 8px;
+  border: 0; background: transparent; border-radius: var(--r-ctl); cursor: pointer; transition: background-color 120ms var(--ease);
+}
+.ck-pick:hover { background: var(--sunken); }
+.ck-gens td, .ck-gens th { white-space: nowrap; }
+
+/* ---------- findings ---------- */
+.ck-group > summary .ck-meta { font-weight: 400; margin-left: 4px; }
+/* minmax(0, 1fr): a wide fact table scrolls inside its finding instead of widening the page. */
+.ck-findings { list-style: none; margin: 0 0 12px; padding: 0 0 0 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.ck-finding-head { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px; }
+.ck-finding-head .tag { margin: 0; }
+.ck-done { background: var(--accent-soft); color: var(--accent); }
+.ck-finding-text { margin: 0 0 6px; max-width: 78ch; line-height: 1.5; }
+.ck-facts { margin: 6px 0 8px; background: var(--sunken); border-radius: var(--r-ctl); font-size: 12.5px; }
+.ck-facts th, .ck-facts td { padding: 6px 10px; vertical-align: middle; }
+.ck-look { margin: 0 0 10px; color: var(--text-2); max-width: 78ch; }
+.ck-finding-actions { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+
+/* ---------- review marks ---------- */
+.ck-flag { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; color: var(--text-2); white-space: nowrap; }
+.ck-flag svg { width: 13px; height: 13px; }
+.ck-flag-unreviewed { color: var(--muted); font-weight: 400; }
+.ck-flag-working_theory { color: var(--warn); }
+.ck-flag-proven { color: var(--accent); }
+.ck-flag-disproven { color: var(--danger); }
+.ck-review { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-end; flex: 1 1 320px; min-width: 0; }
+.ck-review[aria-busy='true'] { opacity: 0.7; }
+.ck-review-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ck-review-note { flex: 1 1 200px; }
+.ck-review-note input { width: 100%; }
+.ck-note-masked { display: flex; align-items: center; min-height: 30px; font-size: 13px; color: var(--muted); }
+.ck-fact-review { margin: 10px 0 4px; padding-top: 10px; box-shadow: inset 0 1px 0 var(--line); }
+.ck-fact-status { margin: 0 0 8px; }
+/* The inspector is narrow: the note takes its own line on the evidence card. */
+.ck-fact-review .ck-review-note { flex-basis: 100%; }
+.ev-body .ck-flag { margin-top: 2px; }
+.ck-status-counts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 10px 0 12px; }
+.ck-status-counts dt { margin-bottom: 2px; }
+.ck-status-counts dd { margin: 0; font-size: 15px; font-weight: 500; }
+.ck-marked td { vertical-align: middle; }
+.ck-orphans ul { margin: 6px 0 10px; padding-left: 18px; }
+.ck-orphans p { margin: 0; }
+.ck-copy { margin-top: 14px; }
+
+/* ---------- not carried ---------- */
+.ck-dropped th[scope='row'] { width: 1%; padding-left: 0; }
+.ck-dropped td.num { width: 1%; white-space: nowrap; text-align: right; font-weight: 500; }
+.ck-dropped td:last-child { color: var(--text-2); }
+.checkup .ck-tags { box-shadow: none; }
+.checkup .ck-tags > summary { padding: 0; font-weight: 400; font-size: 13px; }
+.ck-tags ul { margin-top: 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 2px 16px; }
+.ck-tags li { display: flex; justify-content: space-between; gap: 8px; }
+
+@media (max-width: 760px) {
+  .ck-headline { font-size: 20px; }
+  .ck-findings { padding-left: 0; }
+  .ck-facts th, .ck-facts td { white-space: nowrap; }
+  .ck-dropped th[scope='row'] { white-space: normal; }
+  .checkup .figures { gap: 14px 22px; }
+  /* position: relative makes the scrolling table the containing block for the screen-reader-only labels inside
+     it. Without that they sit outside the clip and widen the whole page. */
+  .ck-facts, .ck-marked, .ck-gens { display: block; overflow-x: auto; position: relative; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-pick { transition: none; }
+}

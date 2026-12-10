@@ -1,0 +1,120 @@
+0 HEAD
+1 SUBM @SUBM1@
+1 SOUR Ancestry.com Family Trees
+2 NAME Ancestry.com Member Trees
+2 VERS 2024.12
+2 _TREE Fernhollow Example Tree
+3 RIN 100000001
+3 _ENV prd
+2 CORP Ancestry.com
+1 DATE 9 Dec 2026
+2 TIME 10:00:00
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 NOTE SYNTHETIC COMPATIBILITY FIXTURE. Every person, place detail and record id here is invented.
+2 CONT Modelled on the structure Ancestry member-tree exports are publicly described as having. Not a real export.
+2 CONT Sources for the structure:
+2 CONT - GEDCOM 5.5.1 specification, https://gedcom.io/specifications/ged551.pdf
+2 CONT - Header layout, _TREE/RIN/_ENV, _MTTAG and _MTCAT records: sample posted at https://gramps.discourse.group/t/importing-tags-from-ancestry/6429
+2 CONT - HEAD.SOUR._TREE, INDI._ORIG, INDI._DEST, OBJE.DATE, OBJE.PLAC, citation _APID: webtrees custom tag registry,
+2 CONT   https://github.com/fisharebest/webtrees/blob/main/app/CustomTags/Ancestry.php
+2 CONT - _APID value shape "1,<database>::<record>": https://community.rootsmagic.com/t/treeshare-and-ancestry-records/14018
+0 @SUBM1@ SUBM
+1 NAME Ancestry.com Member Trees Submitter
+0 @I100000000001@ INDI
+1 NAME Alder /Fernhollow/
+2 GIVN Alder
+2 SURN Fernhollow
+1 SEX M
+1 FAMS @F1@
+1 BIRT
+2 DATE abt 1850
+2 PLAC Cork, County Cork, Ireland
+2 SOUR @S1@
+3 PAGE Parish: Example St Mary; Page: 12; Entry: 4
+3 _APID 1,70001::1000001
+1 RESI
+2 DATE 1900
+2 PLAC Boston Ward 6, Suffolk, Massachusetts, USA
+2 SOUR @S2@
+3 PAGE Year: 1900; Census Place: Boston Ward 6, Suffolk, Massachusetts; Page: 4
+3 _APID 1,70002::1000002
+1 DEAT
+2 DATE 12 Mar 1911
+2 PLAC Boston, Suffolk, Massachusetts, USA
+1 _ORIG Ireland
+1 _DEST Boston, Massachusetts
+1 _MTTAG @T14@
+1 OBJE @M1@
+0 @I100000000002@ INDI
+1 NAME Briony /Marlowe/
+2 GIVN Briony
+2 SURN Marlowe
+1 SEX F
+1 FAMS @F1@
+1 BIRT
+2 DATE 1855
+2 PLAC Cork, County Cork, Ireland
+1 DEAT
+2 DATE aft 1920
+1 _MTTAG @T14@
+1 _MTTAG @T900001@
+0 @I100000000003@ INDI
+1 NAME Cedric /Fernhollow/
+2 GIVN Cedric
+2 SURN Fernhollow
+1 SEX M
+1 FAMC @F1@
+1 BIRT
+2 DATE 3 Jun 1881
+2 PLAC Boston, Suffolk, Massachusetts, USA
+2 SOUR @S2@
+3 PAGE Year: 1900; Census Place: Boston Ward 6, Suffolk, Massachusetts; Page: 4
+3 _APID 1,70002::1000003
+0 @I100000000004@ INDI
+1 NAME Delphine /Fernhollow/
+2 GIVN Delphine
+2 SURN Fernhollow
+1 SEX F
+1 FAMC @F1@
+1 BIRT
+2 DATE 1884
+0 @F1@ FAM
+1 HUSB @I100000000001@
+1 WIFE @I100000000002@
+1 CHIL @I100000000003@
+1 CHIL @I100000000004@
+1 MARR
+2 DATE 1879
+2 PLAC Cork, County Cork, Ireland
+2 SOUR @S1@
+3 PAGE Parish: Example St Mary; Page: 40
+3 _APID 1,70001::1000004
+0 @S1@ SOUR
+1 TITL Example Parish Registers, 1800-1900 (synthetic)
+1 AUTH Ancestry.com
+1 PUBL Ancestry.com Operations, Inc.
+1 REPO @R1@
+1 _APID 1,70001::0
+0 @S2@ SOUR
+1 TITL 1900 Example Census (synthetic)
+1 AUTH Ancestry.com
+1 REPO @R1@
+1 _APID 1,70002::0
+0 @R1@ REPO
+1 NAME Ancestry.com
+0 @M1@ OBJE
+1 FILE https://example.invalid/media/alder-portrait.jpg
+2 FORM jpg
+2 TITL Alder Fernhollow portrait
+1 DATE 1895
+1 PLAC Boston, Suffolk, Massachusetts, USA
+0 @T14@ _MTTAG
+1 NAME Immigrant
+1 RIN 14
+0 @T900001@ _MTTAG
+1 NAME Example custom tag
+1 NOTE A tag the tree owner made up
+0 TRLR

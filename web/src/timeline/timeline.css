@@ -1,0 +1,86 @@
+/* Timeline additions. Tokens come from styles.css; nothing is redefined here. */
+
+/* ---------- toolbar: axis mode, compare ---------- */
+.tl-seg { display: inline-flex; gap: 2px; padding: 2px; height: 30px; background: var(--surface); border-radius: var(--r-ctl); box-shadow: var(--shadow-1); }
+.tl-seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); border-radius: var(--r-tag); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease); }
+.tl-seg button:hover { color: var(--text); }
+.tl-seg button:active { transform: scale(0.97); }
+.tl-seg button[aria-checked='true'] { background: var(--sunken); color: var(--text); }
+
+.tl-compare { position: relative; }
+.tl-compare-pop { position: absolute; z-index: 20; top: calc(100% + 6px); left: 0; width: 19rem; padding: 10px; background: var(--surface); border-radius: var(--r-panel); box-shadow: var(--shadow-2); transform-origin: top left; animation: tl-pop-in 160ms var(--ease); }
+@keyframes tl-pop-in { from { opacity: 0; transform: scale(0.97) translateY(-2px); } }
+.tl-compare-pop.right { left: auto; right: 0; transform-origin: top right; }
+.tl-compare-list { list-style: none; margin: 8px 0 0; padding: 0; }
+.tl-compare-list li { display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: var(--r-ctl); cursor: pointer; }
+.tl-compare-list li.active { background: var(--sunken); }
+.tl-compare-list li:active { background: var(--accent-soft); }
+.tl-compare-name { font-weight: 500; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-compare-life { font-size: 12px; color: var(--text-2); }
+.tl-compare-foot { margin: 8px 0 0; }
+.tl-compare-pop > p { margin: 8px 0 0; }
+
+.tl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -4px 0 12px; font-size: 12.5px; }
+.tl-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 16rem; padding: 2px 2px 2px 10px; background: var(--sunken); color: var(--text-2); border-radius: var(--r-ctl); }
+.tl-chip-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-chip .icon-btn { width: 22px; height: 22px; flex-shrink: 0; }
+.tl-chip .icon-btn::after, .tl-label .icon-btn::after { content: ''; position: absolute; inset: -2px; }
+.tl-chips button.link { margin-left: 4px; }
+
+/* ---------- lane labels: HTML over the left edge, so they stay put while the plot pans ---------- */
+.timeline-view svg.timeline:active { cursor: grabbing; }
+.timeline-view svg.timeline:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--r-panel); }
+.tl-labels { position: absolute; left: 0; top: 0; background: var(--surface); box-shadow: inset -1px 0 0 var(--line); }
+.tl-axis-title { display: flex; align-items: center; padding: 0 12px; font-size: 11px; color: var(--muted); box-shadow: inset 0 -1px 0 var(--line); }
+.tl-label { position: absolute; left: 0; right: 1px; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 12px; }
+.tl-label.alt { background: color-mix(in srgb, var(--sunken) 60%, var(--surface)); }
+.tl-label-text { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.3; }
+.tl-label-name { font-weight: 600; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-label-rel { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-label.off .tl-label-name { color: var(--muted); font-weight: 500; }
+.tl-label .icon-btn { width: 22px; height: 22px; flex-shrink: 0; }
+.tl-note { font: 400 11.5px var(--font); fill: var(--muted); }
+
+/* ---------- axis and crosshair ---------- */
+.timeline-view .tl-minor { stroke-opacity: 0.55; }
+.tl-cross { pointer-events: none; }
+.tl-cross line { stroke: var(--text-2); stroke-width: 1; stroke-dasharray: 3 3; }
+.tl-cross rect { fill: var(--text); }
+.tl-cross text { font: 500 11px var(--mono); font-variant-numeric: tabular-nums; fill: var(--surface); text-anchor: middle; }
+.tl-hint { margin: 8px 2px 0; }
+
+/* ---------- marks: type shape above, date band beneath ---------- */
+.timeline-view .mark { fill: var(--text-2); stroke: none; }
+.timeline-view .mark:focus, .timeline-view svg.timeline:focus { outline: none; }
+.tl-hit { fill: transparent; stroke: none; transition: fill 120ms var(--ease); }
+.mark:hover .tl-hit { fill: color-mix(in srgb, var(--text) 7%, transparent); }
+.mark.selected .tl-hit { fill: var(--accent-soft); stroke: var(--focus); stroke-width: 1.5; }
+.mark:focus-visible .tl-hit { stroke: var(--focus); stroke-width: 2; }
+.tl-glyph { fill: var(--text-2); fill-opacity: 1; stroke: var(--surface); stroke-width: 1; }
+.tl-glyph.ring { fill: var(--surface); stroke: var(--text-2); stroke-width: 2; }
+.fam .tl-glyph { fill: var(--accent); }
+.fam .tl-glyph.ring { fill: var(--surface); stroke: var(--accent); }
+.tl-pin { stroke: var(--text-2); stroke-width: 2; stroke-linecap: round; }
+.tl-bar { fill: var(--text-2); fill-opacity: 1; stroke: none; }
+.tl-period { fill: var(--text-2); fill-opacity: 0.3; stroke: var(--text-2); stroke-width: 1; }
+.tl-range { stroke: var(--text-2); stroke-width: 1; }
+.tl-soft { stroke: none; }
+.fam .tl-pin { stroke: var(--accent); }
+.fam .tl-bar, .tl-bar.tl-fam { fill: var(--accent); }
+.fam .tl-period { fill: var(--accent); stroke: var(--accent); }
+.fam .tl-range { stroke: var(--accent); }
+.tl-caret { color: var(--muted); stroke: none; }
+
+/* ---------- legend ---------- */
+.tl-legend { flex-direction: column; align-items: flex-start; gap: 6px; }
+.tl-legend-row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
+.tl-legend .tl-glyph { stroke: none; }
+.tl-legend .tl-glyph.ring { stroke: var(--text-2); }
+.event-table td.num { font-size: 12.5px; }
+
+/* ---------- linked highlight: another view (or the inspector) is pointing at this event, place or person ----------
+   A dashed outline in the text colour: a different line style from the solid selection outline, so it reads without colour. Static, no animation. */
+.mark.linked-hl .tl-hit, .mini-mark.linked-hl .tl-hit { fill: var(--accent-soft); stroke: var(--text); stroke-width: 1.5; stroke-dasharray: 4 2; }
+.timeline-view .lane.linked-hl { fill: var(--accent-soft); fill-opacity: 1; }
+.tl-label.linked-hl { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--text-2); }
+.event-table tr.linked-hl td { background: var(--accent-soft); }

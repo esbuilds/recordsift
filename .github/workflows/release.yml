@@ -1,0 +1,76 @@
+name: Release
+
+# On a v* tag: test, build the Claude Desktop extension and attach it to the GitHub Release as recordsift.mcpb.
+# The name never changes, so this address always gives the newest release:
+#   https://github.com/esbuilds/recordsift/releases/latest/download/recordsift.mcpb
+# How to cut a release: docs/DEPLOY.md.
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # create the release and upload the file
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.x
+          cache: npm
+
+      # The extension's manifest takes its version from package.json, so the tag has to say the same thing.
+      - name: Check the tag matches package.json
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match package.json version $version. Expected tag v$version."
+            exit 1
+          fi
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Build the extension
+        run: npm run build:mcpb
+
+      - name: Copy it to its stable name
+        run: |
+          cp "dist/recordsift-$VERSION.mcpb" recordsift.mcpb
+          ls -l recordsift.mcpb
+          sha256sum recordsift.mcpb | tee recordsift.mcpb.sha256
+
+      # A tag with a hyphen (v0.2.0-rc.1) becomes a pre-release, which "latest" skips.
+      # If the release was already written by hand for this tag, the file is added to it instead.
+      - name: Attach it to the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" recordsift.mcpb recordsift.mcpb.sha256 --clobber
+          else
+            flags=()
+            case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+            gh release create "$TAG" recordsift.mcpb recordsift.mcpb.sha256 \
+              --title "Recordsift $TAG" --generate-notes --verify-tag "${flags[@]}"
+          fi

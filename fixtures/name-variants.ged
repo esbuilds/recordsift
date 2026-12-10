@@ -1,0 +1,65 @@
+0 HEAD
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+1 SOUR SYNTHETIC_FIXTURE
+1 NOTE Synthetic people for name-variant search tests. Nobody here is real.
+0 @I1@ INDI
+1 NAME Aoife /Sullivan/
+1 BIRT
+2 DATE 1850
+0 @I2@ INDI
+1 NAME Aoife /Sullavan/
+1 BIRT
+2 DATE 1851
+0 @I3@ INDI
+1 NAME Aoife /O'Sullivan/
+1 BIRT
+2 DATE 1852
+0 @I4@ INDI
+1 NAME Nils /Lindqvist/
+1 BIRT
+2 DATE 1860
+0 @I5@ INDI
+1 NAME Nils /Lindquist/
+1 BIRT
+2 DATE 1861
+0 @I6@ INDI
+1 NAME Nils /Lindkvist/
+1 BIRT
+2 DATE 1862
+0 @I7@ INDI
+1 NAME Jan /Nowak/
+1 BIRT
+2 DATE 1870
+0 @I8@ INDI
+1 NAME Jan /Novak/
+1 BIRT
+2 DATE 1871
+0 @I9@ INDI
+1 NAME Stefan /Dąbrowski/
+1 BIRT
+2 DATE 1880
+0 @I10@ INDI
+1 NAME Stefan /Dombrowski/
+1 BIRT
+2 DATE 1881
+0 @I11@ INDI
+1 NAME Stefan /Dabrowski/
+1 BIRT
+2 DATE 1882
+0 @I12@ INDI
+1 NAME Ruth /Peters/
+1 BIRT
+2 DATE 1890
+0 @I13@ INDI
+1 NAME Marta /Kowalska/
+1 NAME Marta /Novak/
+2 TYPE married
+1 BIRT
+2 DATE 1891
+0 @I14@ INDI
+1 NAME Carl /Carlsen/
+1 BIRT
+2 DATE 1892
+0 TRLR

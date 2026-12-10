@@ -1,0 +1,50 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR SYNTHETIC_FIXTURE
+0 @I1@ INDI
+1 NAME Anna /Example/
+1 SEX F
+1 UID 0a1b2c3d-0000-4000-8000-000000000001
+1 EXID 9911
+2 TYPE https://example.invalid/tree
+1 BIRT
+2 DATE JULIAN 4 OCT 1582
+3 PHRASE The day before the calendar change in Rome
+2 SNOTE @N1@
+1 DEAT
+2 DATE
+3 PHRASE Easter week, year not given
+1 FAMC @F1@
+2 PEDI OTHER
+3 PHRASE Raised by her godparents
+1 FAMS @VOID@
+1 SNOTE @N1@
+1 SNOTE @VOID@
+0 @I2@ INDI
+1 NAME Bruno /Example/
+1 SEX M
+1 FAMS @F1@
+1 BIRT
+2 DATE 1550
+2 SOUR @VOID@
+3 PAGE Entry 12
+0 @I3@ INDI
+1 NAME Clara /Example/
+1 FAMC @VOID@
+1 BIRT
+2 DATE BET JULIAN 1 JAN 1600 AND JULIAN 31 JAN 1600
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @VOID@
+1 CHIL @I1@
+1 CHIL @VOID@
+1 MARR
+2 DATE ABT 1575
+3 TIME 10:30
+0 @N1@ SNOTE Shared note text, used by more than one record.
+1 CONT Second line of the shared note.
+0 @S1@ SOUR
+1 TITL Synthetic parish register
+1 SNOTE @N1@
+0 TRLR

@@ -1,0 +1,145 @@
+0 HEAD
+1 SOUR Legacy
+2 VERS 9.0
+2 NAME Legacy (R)
+2 CORP Millennia Corp.
+1 DEST Legacy
+1 DATE 9 DEC 2026
+1 SUBM @S0@
+1 FILE compat-legacy.ged
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR ANSI
+1 NOTE SYNTHETIC COMPATIBILITY FIXTURE. Every person and identifier here is invented.
+2 CONT Modelled on the custom tags Legacy Family Tree documents for its own GEDCOM export. Not a real export.
+2 CONT The HEAD product strings, and whether _EVENT_DEFN and _PLAC_DEFN sit at level 0 or under HEAD, are assumptions.
+2 CONT Sources for the structure:
+2 CONT - GEDCOM 5.5.1 specification, https://gedcom.io/specifications/ged551.pdf
+2 CONT - Legacy's own list (_TODO with _CAT, _LOCL, _CDATE, _RDATE; _PRIV; _TAG; _UID; _FREL, _MREL and _STAT under CHIL; _NONE;
+2 CONT   MARR._STAT; ADDR._NAME, _EMAIL, _SORT, _LIST1; SOUR._ITALIC, _PAREN, _QUOTED; _VERI; OBJE._PRIM, _SCBK, _TYPE, _DATE;
+2 CONT   _EVENT_DEFN; _PLAC_DEFN with _PREP):
+2 CONT   https://legacyfamilytree.com/help/en/articles/12810043-gedcom-files-custom-tags-in-legacy
+2 CONT - Where each tag sits: https://github.com/fisharebest/webtrees/blob/main/app/CustomTags/Legacy.php
+2 CONT - _FSFTID and _FGRAVE named as tags Legacy writes: https://legacyfamilytree.com/blog/2020/06/tuesdays-tip-exporting-a-gedcom-advanced/
+0 @S0@ SUBM
+1 NAME Synthetic Fixture
+0 @I1@ INDI
+1 NAME Ignatius /Pennywhistle/
+2 GIVN Ignatius
+2 SURN Pennywhistle
+1 SEX M
+1 _UID AB12CD34EF5647A8B9C0D1E2F3A4B5C6D7E8
+1 _FSFTID XL22-AAA
+1 _FGRAVE 900000001
+1 _TAG
+1 BIRT
+2 DATE 1 APR 1870
+2 PLAC Halifax, Nova Scotia, Canada
+2 SOUR @S1@
+3 PAGE Register 4, entry 210
+3 QUAY 3
+3 _VERI Y
+1 OCCU Lighthouse keeper
+2 DATE FROM 1895 TO 1920
+2 PLAC Sambro Island, Nova Scotia, Canada
+2 _PRIV Y
+1 RESI
+2 DATE 1901
+2 ADDR 12 Example Lane
+3 _NAME Ignatius Pennywhistle
+3 _EMAIL ignatius@example.invalid
+3 _SORT Pennywhistle, Ignatius
+3 _LIST1 YES
+1 DEAT
+2 DATE 30 FEB 1941
+2 PLAC Halifax, Nova Scotia, Canada
+1 _TODO
+2 DESC Find the burial record
+2 _CAT Cemetery
+2 _LOCL Halifax, Nova Scotia
+2 _RDATE 1 JAN 2027
+2 _CDATE 1 FEB 2027
+1 OBJE
+2 FORM jpg
+2 FILE C:\Legacy\Pictures\ignatius.jpg
+2 TITL Ignatius at the light
+2 _TYPE PHOTO
+2 _PRIM Y
+2 _SCBK Y
+2 _DATE 1910
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Jocasta /Thistlewood/
+2 GIVN Jocasta
+2 SURN Thistlewood
+1 SEX F
+1 NOTE Née Thistlewood; kept a café in Halifax.
+1 _UID BC23DE45F06748B9C0D1E2F3A4B5C6D7E8F9
+1 BIRT
+2 DATE 1874
+1 DEAT
+2 DATE 1950
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Kit /Pennywhistle/
+1 SEX U
+1 _UID CD34EF5607184AC0D1E2F3A4B5C6D7E8F90A
+1 BIRT
+2 DATE 5 MAY 1900
+1 DEAT
+2 DATE 1971
+1 FAMC @F1@
+0 @I4@ INDI
+1 NAME Lark /Pennywhistle/
+1 SEX F
+1 _UID DE45F06718294BD1E2F3A4B5C6D7E8F90A1B
+1 BIRT
+2 DATE 5 MAY 1900
+1 DEAT
+2 DATE 1980
+1 FAMC @F1@
+0 @I5@ INDI
+1 NAME Merrick /Thistlewood/
+1 SEX M
+1 BIRT
+2 DATE 1840
+1 DEAT
+2 DATE 1900
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+2 _FREL Biological
+2 _MREL Biological
+2 _STAT Twin
+1 CHIL @I4@
+2 _FREL Foster
+2 _MREL Foster
+2 _STAT Twin
+1 MARR
+2 DATE 1898
+2 PLAC Halifax, Nova Scotia, Canada
+2 _STAT Married
+1 _UID EF5607182930A4CE2F3A4B5C6D7E8F90A1B2
+0 @F2@ FAM
+1 HUSB @I5@
+1 _NONE
+0 @S1@ SOUR
+1 TITL Example Township birth registers (synthetic)
+1 AUTH Example Township
+1 PUBL Example Township Clerk, 1870
+1 MEDI Book
+1 _ITALIC Y
+1 _PAREN Y
+1 _UID F0671829304AB5DF3A4B5C6D7E8F90A1B2C3
+0 _EVENT_DEFN Occupation
+1 _DESC_FLAG Y
+1 _DATE_TYPE Y
+1 _PLACE_TYPE Y
+1 _CONF_FLAG N
+0 _PLAC_DEFN
+1 PLAC Halifax, Nova Scotia, Canada
+2 _PREP in
+0 TRLR

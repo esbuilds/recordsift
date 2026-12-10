@@ -1,0 +1,135 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SCHMA
+2 TAG _FSFTID https://example.invalid/terms/fsftid
+1 SOUR https://example.invalid/synthetic-writer
+2 VERS 1.0
+2 NAME Synthetic GEDCOM 7 writer
+1 DATE 9 DEC 2026
+2 TIME 10:00:00Z
+1 LANG en
+1 SUBM @U1@
+1 NOTE SYNTHETIC COMPATIBILITY FIXTURE. Every person and identifier here is invented.
+2 CONT Follows the FamilySearch GEDCOM 7.0 specification. Not produced by any real program.
+2 CONT Source for the structure: https://gedcom.io/specifications/FamilySearchGEDCOMv7.html
+2 CONT (UID, EXID with TYPE, NAME.TRAN, NO, ASSO with PHRASE and ROLE, DATE.TIME and DATE.PHRASE, SDATE, AGE.PHRASE, FAMC.PEDI and STAT,
+2 CONT SNOTE records with MIME and LANG, OBJE with CROP, citation EVEN/ROLE/DATA, CREA, PLAC with FORM, LANG, TRAN, MAP and EXID,
+2 CONT HUSB.PHRASE, @VOID@, HEAD.SCHMA with a documented extension tag).
+0 @U1@ SUBM
+1 NAME Synthetic Fixture
+0 @I1@ INDI
+1 NAME Саша /Вербицкий/
+2 TYPE BIRTH
+2 GIVN Саша
+2 SURN Вербицкий
+2 TRAN Sasha /Verbitsky/
+3 LANG en
+1 NAME Alex /Verby/
+2 TYPE IMMIGRANT
+1 SEX M
+1 UID 7a000000-0000-4000-8000-000000000001
+1 EXID XG77-AAA
+2 TYPE https://example.invalid/tree/person
+1 _FSFTID XG77-AAA
+1 BIRT
+2 DATE 12 JAN 1890
+3 TIME 06:30
+2 SDATE 12 JAN 1890
+2 PLAC Одесса, Херсонская губерния, Российская империя
+3 FORM City, Governorate, Country
+3 LANG ru
+3 TRAN Odesa, Kherson Governorate, Russian Empire
+4 LANG en
+3 MAP
+4 LATI N46.4825
+4 LONG E30.7233
+3 EXID 0000001
+4 TYPE https://example.invalid/places
+2 SOUR @S1@
+3 PAGE Book 3, record 17
+3 EVEN BIRT
+4 ROLE CHIL
+3 QUAY 3
+3 DATA
+4 DATE 14 JAN 1890
+4 TEXT Synthetic transcript of a metrical book entry.
+5 MIME text/plain
+5 LANG en
+2 SNOTE @N1@
+1 IMMI
+2 DATE BET 1905 AND 1907
+3 PHRASE Family says "before the war"
+2 AGE 16y
+3 PHRASE about sixteen
+1 NO NATU
+2 DATE TO 1950
+1 DEAT
+2 DATE AFT 1950
+1 ASSO @I3@
+2 PHRASE Sponsor at arrival
+2 ROLE OTHER
+3 PHRASE Sponsor
+1 FAMC @F1@
+2 PEDI BIRTH
+2 STAT PROVEN
+1 FAMS @F2@
+1 CREA
+2 DATE 1 DEC 2026
+0 @I2@ INDI
+1 NAME Mira /Verbitskaya/
+1 SEX F
+1 UID 7a000000-0000-4000-8000-000000000002
+1 BIRT
+2 DATE ABT 1865
+1 DEAT
+2 DATE 1930
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Noam /Halloran/
+1 SEX M
+1 UID 7a000000-0000-4000-8000-000000000003
+1 BIRT
+2 DATE FRENCH_R 3 VEND 12
+1 DEAT
+2 DATE 1880
+0 @I4@ INDI
+1 NAME Petra /Verby/
+1 SEX F
+1 UID 7a000000-0000-4000-8000-000000000004
+1 BIRT
+2 DATE 1925
+1 DEAT
+2 DATE 2001
+1 FAMC @F2@
+2 PEDI ADOPTED
+0 @F1@ FAM
+1 HUSB @VOID@
+2 PHRASE Named only as "the tailor" in the passenger list
+1 WIFE @I2@
+1 CHIL @I1@
+1 NO DIV
+0 @F2@ FAM
+1 HUSB @I1@
+1 WIFE @VOID@
+1 CHIL @I4@
+1 MARR
+2 DATE 1920
+2 PLAC New York, New York, USA
+0 @S1@ SOUR
+1 TITL Metrical book of an example parish, 1890 (synthetic)
+1 AUTH Example parish
+1 REPO @R1@
+2 CALN Fond 1, inventory 2, file 3
+1 SNOTE @N1@
+0 @R1@ REPO
+1 NAME Example regional archive
+0 @N1@ SNOTE Read from a synthetic microfilm; the day is clear, the month is smudged.
+1 MIME text/plain
+1 LANG en
+0 @O1@ OBJE
+1 FILE media/sasha.jpg
+2 FORM image/jpeg
+3 MEDI PHOTO
+2 TITL Sasha, passport photograph
+0 TRLR

@@ -1,0 +1,119 @@
+0 HEAD
+1 SOUR FTM
+2 VERS Family Tree Maker (24.2.2.560)
+2 NAME Family Tree Maker for Windows
+2 CORP The Software MacKiev Company
+1 DEST GED55
+1 DATE 9 DEC 2026
+1 CHAR UTF-8
+1 FILE compat-ftm.ged
+1 SUBM @SUBM@
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 NOTE SYNTHETIC COMPATIBILITY FIXTURE. Every person and identifier here is invented.
+2 CONT Modelled on the structure Family Tree Maker exports are publicly described as having. Not a real export.
+2 CONT The HEAD product, version and company strings are illustrative and were not checked against a real file.
+2 CONT Sources for the structure:
+2 CONT - GEDCOM 5.5.1 specification, https://gedcom.io/specifications/ged551.pdf
+2 CONT - FAM.CHIL._FREL/_MREL, FAM._SEPR, FAM._MSTAT, FAM._MEND, INDI._MILT, _DCAUSE, _MDCL, _DEG, _ELEC, _EMPLOY, _PHOTO, NAME._AKA,
+2 CONT   NAME._MARNM, citation _APID and _LINK: https://github.com/fisharebest/webtrees/blob/main/app/CustomTags/FamilyTreeMaker.php
+2 CONT   (that file names https://wiki-de.genealogy.net/GEDCOM/_Nutzerdef-Tag as its own reference; not read for this fixture)
+0 @SUBM@ SUBM
+1 NAME Not Given
+0 @I1@ INDI
+1 NAME Thaddeus /Brambleton/
+2 _AKA Tad Brambleton
+1 SEX M
+1 BIRT
+2 DATE 05 MAY 1840
+2 PLAC Dayton, Montgomery, Ohio, USA
+2 SOUR @S1@
+3 PAGE Vol. 2, p. 88
+3 _APID 1,70010::2000001
+3 _LINK https://example.invalid/records/2000001
+1 _MILT Private, 1st Example Infantry
+2 DATE BET 1861 AND 1864
+2 PLAC Ohio, USA
+1 _DEG Bachelor of Arts
+2 DATE 1860
+1 _ELEC County clerk
+2 DATE 1870
+1 _EMPLOY Clerk
+2 PLAC Dayton, Montgomery, Ohio, USA
+1 DEAT
+2 DATE 1899
+2 PLAC Dayton, Montgomery, Ohio, USA
+1 _DCAUSE Heart failure
+1 _MDCL Wounded at an example battle
+1 _PHOTO @M1@
+1 FAMS @F1@
+1 FAMS @F2@
+0 @I2@ INDI
+1 NAME Wilhelmina /Ashgrove/
+2 _MARNM Wilhelmina Brambleton
+1 SEX F
+1 BIRT
+2 DATE Abt. 1845
+1 DEAT
+2 DATE 1868
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Xanthe /Corriveau/
+1 SEX F
+1 BIRT
+2 DATE 1850
+1 DEAT
+2 DATE 1925
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Yorick /Brambleton/
+1 SEX M
+1 BIRT
+2 DATE 12 OCT 1866
+1 DEAT
+2 DATE 1940
+1 FAMC @F1@
+1 FAMC @F2@
+0 @I5@ INDI
+1 NAME Zenobia /Brambleton/
+1 SEX F
+1 BIRT
+2 DATE 1872
+1 DEAT
+2 DATE Unknown
+1 FAMC @F2@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I4@
+2 _FREL Natural
+2 _MREL Natural
+1 MARR
+2 DATE 1865
+1 _MSTAT Married
+1 _MEND Death of one spouse
+0 @F2@ FAM
+1 HUSB @I1@
+1 WIFE @I3@
+1 CHIL @I4@
+2 _FREL Natural
+2 _MREL Step
+1 CHIL @I5@
+2 _FREL Adopted
+2 _MREL Adopted
+1 MARR
+2 DATE 1870
+2 PLAC Dayton, Montgomery, Ohio, USA
+1 _SEPR
+2 DATE 1880
+0 @S1@ SOUR
+1 TITL Example County birth register (synthetic)
+1 AUTH Example County
+1 PUBL Example County Recorder
+1 _APID 1,70010::0
+0 @M1@ OBJE
+1 FILE media/thaddeus.jpg
+2 FORM jpg
+2 TITL Thaddeus Brambleton
+0 TRLR

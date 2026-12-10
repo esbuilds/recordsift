@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": [
+      "node",
+      "vite/client"
+    ]
+  },
+  "include": [
+    "src",
+    "../tests/browser.test.ts",
+    "../tests/checkup.test.ts",
+    "../tests/share.test.ts",
+    "../tests/web-helpers.test.ts"
+  ]
+}

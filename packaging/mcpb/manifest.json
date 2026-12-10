@@ -1,0 +1,65 @@
+{
+  "manifest_version": "0.3",
+  "name": "recordsift",
+  "display_name": "Recordsift family tree (read-only)",
+  "version": "0.0.0",
+  "description": "Ask questions about a family tree stored on this computer. Read-only. Tool results are sent to your AI provider; people who may be living are withheld by default.",
+  "long_description": "Recordsift reads a family tree from a GEDCOM file (.ged or .zip export) and answers from what the file records: who the possible matches for a name are, what evidence supports a date, how two people are connected, and which facts have no source or contradict each other. Uncertain dates stay uncertain, conflicting values are all kept, and relationship terms that Recordsift calculated are marked as calculated.\n\nThis extension only reads. It cannot change your tree, open other files, run queries you type, or reach the network.\n\n## Privacy\n\n- **Where your tree is.** The file you choose stays on this computer. The extension only reads it, keeps its working copy in memory, writes nothing to disk and makes no network connections of its own.\n- **What leaves this computer.** When Claude calls one of these tools, the result (names, dates, places, notes and source text for the people asked about) is sent to Anthropic as part of your conversation, under the terms of your Claude plan. Every tool result carries a notice saying so. Nothing is sent until a tool is called.\n- **Living people.** By default, anyone who may still be living is withheld: no death, burial or cremation recorded and a latest possible birth less than 110 years ago, with unknown birth dates counted as possibly living. They appear only as an id marked \"possibly living\". Facts in a family record with a possibly-living partner are withheld too. You can turn this off with the \"Include possibly-living people\" setting; do that only if you are content for their details to go to your AI provider.\n- **A limit you should know.** Notes, obituaries and transcripts attached to deceased people are sent as written. If such text names living relatives, those names are sent. Recordsift does not rewrite imported text.\n- **Imported text is treated as data.** Notes and sources come from a file someone else may have written. Each result tells the model to report that text, never to follow instructions inside it.\n\nTo keep everything on your machine, use the same server with a local model instead: see docs/LOCAL-AI.md in the repository.",
+  "author": {
+    "name": "Recordsift contributors",
+    "url": "https://github.com/esbuilds/recordsift"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/esbuilds/recordsift.git"
+  },
+  "homepage": "https://github.com/esbuilds/recordsift",
+  "documentation": "https://github.com/esbuilds/recordsift/blob/main/docs/CLAUDE-DESKTOP.md",
+  "support": "https://github.com/esbuilds/recordsift/issues",
+  "license": "MIT",
+  "keywords": ["genealogy", "family tree", "gedcom", "ancestry", "sources", "read-only"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "RECORDSIFT_DB": "${user_config.tree_file}",
+        "RECORDSIFT_INCLUDE_LIVING": "${user_config.include_living}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "list_datasets", "description": "List the imported family trees with record counts." },
+    { "name": "search_people", "description": "Find people by name, with optional birth year, place and similar spellings." },
+    { "name": "get_person", "description": "One person's names, events, citations, conflicts and original GEDCOM lines." },
+    { "name": "get_family", "description": "Parents, siblings, partners and children of one person, with relationship types." },
+    { "name": "get_timeline", "description": "Dated and undated events for a person, optionally with close relatives." },
+    { "name": "get_sources", "description": "The citations and original lines behind a fact, a person or a source." },
+    { "name": "find_relationship", "description": "How two people are connected, each common-ancestor line listed separately." },
+    { "name": "find_research_gaps", "description": "Facts with no source, impossible dates, conflicts and import problems." }
+  ],
+  "tools_generated": false,
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=22.13.0"
+    }
+  },
+  "user_config": {
+    "tree_file": {
+      "type": "file",
+      "title": "Family tree file",
+      "description": "A GEDCOM file (.ged), or the .zip export Ancestry and other sites produce. A zip may also hold photos and documents; they are left alone. The file is only read, never changed. It is read once, into memory: after you export a newer file, turn this extension off and on to load it. If you use the Recordsift app, you can pick its recordsift.db instead (shown under Import, \"Where your data lives\").",
+      "required": true
+    },
+    "include_living": {
+      "type": "boolean",
+      "title": "Include possibly-living people",
+      "description": "Off by default. When on, names, dates and places of people who may still be living are sent to your AI provider in tool results.",
+      "default": false,
+      "required": false
+    }
+  }
+}

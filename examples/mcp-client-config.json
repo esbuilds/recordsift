@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "recordsift": {
+      "command": "node",
+      "args": [
+        "--disable-warning=ExperimentalWarning",
+        "/ABSOLUTE/PATH/TO/recordsift/src/mcp/server.ts"
+      ],
+      "env": {
+        "RECORDSIFT_DB": "/ABSOLUTE/PATH/TO/recordsift/data/recordsift.db"
+      }
+    }
+  }
+}

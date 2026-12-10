@@ -1,0 +1,86 @@
+/* Family graph: layout switcher, lineage highlighting, position transitions, fan chart.
+   Uses the tokens from styles.css. Selectors are prefixed with .graph-view so they win over the
+   base graph rules regardless of stylesheet order. */
+
+/* ---------- toolbar ---------- */
+.graph-view .layout-switch .btn[aria-pressed='true'] { background: var(--sunken); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.graph-view .layout-switch .btn[aria-pressed='true'] svg { color: var(--text); }
+.graph-view select:disabled { opacity: 0.5; }
+
+/* ---------- viewport ---------- */
+.graph-view svg.graph.gliding .viewport,
+.graph-view svg.graph.gliding .row-mark { transition: transform 200ms var(--ease); }
+
+/* ---------- cards ---------- */
+.graph-view .node { transition: transform 200ms var(--ease), opacity 150ms var(--ease); animation: graph-in 200ms var(--ease); }
+.graph-view .node .card { transition: stroke 150ms var(--ease), fill 150ms var(--ease); }
+.graph-view .node:hover .card { stroke: var(--text-2); }
+.graph-view .node.focus .card { fill: color-mix(in srgb, var(--accent) 7%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.graph-view .node.hit .card { stroke: var(--accent); stroke-dasharray: 3 2; stroke-width: 1.5; }
+.graph-view .node:focus-visible .card { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: none; }
+.graph-view .focus-caption { font: 500 10px var(--font); fill: var(--accent); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+.graph-view .n-life { font-size: 11px; }
+@keyframes graph-in { from { opacity: 0; } }
+
+/* ---------- edges ---------- */
+.graph-view .edges { animation: graph-in 200ms var(--ease) 140ms backwards; }
+.graph-view .dimmable { transition: opacity 150ms var(--ease); }
+.graph-view svg.graph.lineage-on .dimmable:not(.on-line) { opacity: 0.35; }
+.graph-view svg.graph.lineage-on .edge.on-line,
+.graph-view svg.graph.lineage-on .e-partner.on-line { stroke: var(--text); stroke-width: 2; }
+
+/* ---------- generation row markers ---------- */
+.graph-view .row-gutter { fill: var(--surface); }
+.graph-view .row-rule { stroke: var(--line); stroke-width: 1; }
+.graph-view .row-mark { font: 500 11px var(--font); fill: var(--muted); pointer-events: none; }
+
+/* ---------- fan chart ---------- */
+.graph-view .fan-seg { cursor: pointer; }
+.graph-view .fan-seg:focus-visible { outline: none; }
+.graph-view .fan-shape { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1; transition: stroke 150ms var(--ease), fill 150ms var(--ease); }
+.graph-view .fan-seg:hover .fan-shape { fill: var(--sunken); stroke: var(--text-2); }
+.graph-view .fan-seg.repeat .fan-shape { stroke: var(--ink-edge); stroke-width: 2; }
+.graph-view .fan-seg.linked .fan-shape { stroke: var(--ink-edge); stroke-width: 1.6; }
+.graph-view .fan-seg.focus .fan-shape { fill: color-mix(in srgb, var(--accent) 7%, var(--surface)); stroke: var(--accent); stroke-width: 2; }
+.graph-view .fan-seg.hit .fan-shape { stroke: var(--accent); stroke-dasharray: 3 2; stroke-width: 1.5; }
+.graph-view .fan-seg:focus-visible .fan-shape { stroke: var(--focus); stroke-width: 2.5; stroke-dasharray: none; }
+.graph-view .fan-empty { fill: url(#hatch); stroke: var(--line-strong); stroke-width: 1; }
+.graph-view .fan-empty.unknown { fill: none; stroke: var(--line); }
+.graph-view .fan-empty.unloaded { stroke-dasharray: 2 3; }
+.graph-view .fan-name { font: 600 12.5px var(--font); letter-spacing: -0.01em; fill: var(--text); pointer-events: none; }
+.graph-view .fan-life { font: 400 10px var(--mono); fill: var(--muted); pointer-events: none; }
+.graph-view .fan-tags { font: 600 10px var(--font); fill: var(--text-2); pointer-events: none; }
+.graph-view .fan-name.sm { font-size: 11px; } .graph-view .fan-name.xs { font-size: 10px; }
+.graph-view .fan-life.xs, .graph-view .fan-tags.xs { font-size: 9px; }
+.graph-view .fan-guide { fill: none; stroke: none; }
+.graph-view .hatch-line { stroke: var(--line-strong); stroke-width: 1.5; }
+
+/* ---------- legend ---------- */
+.graph-view .legend { row-gap: 8px; }
+.graph-view .legend-note { flex-basis: 100%; }
+.graph-view .kbd-help { flex-basis: 100%; }
+.graph-view .kbd-help > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; cursor: pointer; list-style: none; font-weight: 500; color: var(--text-2); }
+.graph-view .kbd-help > summary::-webkit-details-marker { display: none; }
+.graph-view .kbd-help[open] > summary .disclosure { transform: rotate(90deg); }
+.graph-view .kbd-list { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 6px 0 2px; padding: 0; list-style: none; }
+.graph-view .kbd-list li { display: inline-flex; align-items: center; gap: 6px; }
+.graph-view kbd { font: 500 11px var(--mono); padding: 1px 5px; border-radius: var(--r-tag); background: var(--sunken); color: var(--text-2); box-shadow: inset 0 0 0 1px var(--line); }
+.graph-view .swatch { display: inline-block; }
+.graph-view .swatch rect { fill: var(--surface); stroke: var(--line-strong); }
+.graph-view .swatch .sw-hatch { fill: url(#hatch); }
+.graph-view .swatch .sw-dash { stroke: var(--ink-edge); stroke-width: 1.6; stroke-dasharray: 7 4; }
+.graph-view .swatch .sw-repeat { stroke: var(--ink-edge); stroke-width: 2; }
+
+/* ---------- fan detail card ---------- */
+.graph-view .fan-detail { max-width: 272px; display: grid; gap: 4px; }
+.graph-view .fan-detail dl { display: grid; gap: 1px; margin: 0; }
+.graph-view .fan-detail dl > div { display: grid; grid-template-columns: 3rem 1fr; gap: 8px; }
+.graph-view .fan-detail dt { color: var(--muted); }
+.graph-view .fan-detail dd { margin: 0; }
+.graph-view .fan-detail ul { margin: 0; padding: 0; list-style: none; color: var(--text-2); }
+
+/* ---------- linked highlight: another view (or the inspector) is pointing at this person ----------
+   A heavier outline in the text colour plus a tint, so it reads without colour. Static, no animation. */
+.graph-view .node.linked-hl .card,
+.graph-view .fan-seg.linked-hl .fan-shape { stroke: var(--text); stroke-width: 3; stroke-dasharray: none; fill: var(--accent-soft); }
+.graph-view .list-alt tr.linked-hl td { background: var(--accent-soft); box-shadow: inset 0 1px 0 var(--text-2), inset 0 -1px 0 var(--text-2); }

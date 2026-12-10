@@ -1,0 +1,60 @@
+/* Research view additions. Uses the tokens from styles.css; defines none. */
+
+/* ---------- relationship path diagram ---------- */
+.rs-diagram-wrap { overflow-x: auto; margin: 10px 0 4px; padding: 2px 0; }
+.rs-diagram { display: block; max-width: none; }
+.rs-caption { font-size: 11px; fill: var(--muted); font-family: var(--font); }
+.rs-edge { stroke: var(--text-2); stroke-width: 1.5; fill: none; }
+.rs-edge-unspecified { stroke: var(--muted); stroke-width: 1; }
+/* Partner links are two thin parallel lines; ConnectionDiagram draws both and labels them. */
+.rs-edge-partner { stroke-width: 1.25; }
+.rs-link-label { font-size: 11px; fill: var(--text-2); font-family: var(--font); }
+.rs-node { cursor: pointer; }
+.rs-node rect { fill: var(--surface); stroke: var(--line); stroke-width: 1; transition: fill 140ms var(--ease), stroke 140ms var(--ease); }
+.rs-node:hover rect { fill: var(--sunken); }
+.rs-node-end rect { stroke: var(--accent); stroke-width: 1.5; }
+.rs-node:focus-visible { outline: none; }
+.rs-node:focus-visible rect { stroke: var(--focus); stroke-width: 2.5; }
+.rs-node-name { font-size: 13px; font-weight: 600; fill: var(--text); font-family: var(--font); letter-spacing: -0.01em; }
+.rs-node-life { font-size: 10.5px; fill: var(--text-2); font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.research .rs-steps { box-shadow: none; }
+.research .rs-steps > summary { padding: 4px 0; font-weight: 500; font-size: 12.5px; color: var(--text-2); }
+
+/* ---------- findings ---------- */
+.rs-rules { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+.rs-chip {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 26px; padding: 0 9px;
+  border: 0; border-radius: var(--r-ctl); background: var(--sunken); color: var(--text-2);
+  font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+}
+.rs-chip:hover { color: var(--text); }
+.rs-chip:active { transform: scale(0.97); }
+.rs-chip[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.rs-chip .num { color: inherit; }
+.rs-rule-desc { margin: 0 0 10px; max-width: 72ch; }
+.rs-group-meta { font-weight: 400; }
+.rs-findings { list-style: none; margin: 0 0 10px; padding: 0 0 0 18px; }
+.research .rs-finding { box-shadow: none; }
+.research .rs-finding > summary { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; padding: 5px 0; font-weight: 400; font-size: 13px; line-height: 1.45; }
+.rs-finding > summary .disclosure { flex: none; align-self: center; }
+.rs-finding > summary .tag { margin: 0; flex: none; }
+.rs-finding-text { min-width: 0; }
+.rs-detail { margin: 2px 0 10px 18px; padding: 8px 12px 10px; background: var(--sunken); border-radius: var(--r-ctl); }
+.rs-detail table { font-size: 12.5px; }
+.rs-detail th, .rs-detail td { padding: 4px 12px 4px 0; }
+.rs-detail p { margin: 0 0 6px; font-size: 12.5px; color: var(--text-2); }
+.rs-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+
+/* ---------- coverage ---------- */
+.rs-ratio { display: inline-flex; align-items: center; gap: 8px; }
+.rs-ratio-text { min-width: 7ch; }
+/* A bare bar: its length is the share, the text beside it is the value. No track behind it. */
+.rs-bar { display: block; height: 4px; min-width: 0; border-radius: 1px; background: var(--text-2); }
+.rs-bar-slot { display: block; flex: none; width: 40px; height: 4px; }
+.coverage td { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rs-node rect, .rs-chip { transition: none; }
+  .rs-chip:active { transform: none; }
+}

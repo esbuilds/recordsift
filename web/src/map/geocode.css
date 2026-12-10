@@ -1,0 +1,30 @@
+/* Online place lookup. Tokens come from styles.css; nothing is redefined here. */
+
+.geo-panel { margin: 10px 0 6px; padding: 12px 14px; border-radius: var(--r-panel); background: var(--sunken); font-size: 12.5px; color: var(--text-2); max-width: 46rem; }
+.geo-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.queue .geo-panel h4 { margin: 0; color: var(--text); text-wrap: balance; }
+/* The invisible input sits above the track, so a click anywhere on the switch lands on the control itself. */
+.geo-panel .switch input { z-index: 1; }
+.geo-panel p { margin: 6px 0; }
+.geo-panel .callout { background: var(--surface); margin-bottom: 0; }
+.geo-panel .callout-error { background: var(--danger-soft); }
+.geo-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 8px 0 0; }
+.geo-facts dt { font-weight: 500; color: var(--text); }
+.geo-facts dd { margin: 0; overflow-wrap: anywhere; }
+.geo-facts code { font-family: var(--mono); font-size: 0.95em; }
+@media (max-width: 34rem) { .geo-facts { grid-template-columns: 1fr; } .geo-facts dd { margin-bottom: 4px; } }
+
+.queue-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+
+.geo-lookup { width: 100%; }
+.geo-lookup > p { margin: 6px 0 0; }
+.geo-results { margin-top: 10px; }
+.geo-results > p { margin: 6px 0; }
+.geo-cand { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px 16px; flex-wrap: wrap; padding: 10px 0; }
+.geo-cand + .geo-cand { box-shadow: inset 0 1px 0 var(--line); }
+.geo-cand-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1 1 18rem; }
+.geo-cand-name { font-weight: 500; overflow-wrap: anywhere; }
+.geo-cand-actions { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.geo-warn { display: flex; align-items: flex-start; gap: 8px; margin: 4px 0 0; color: var(--text); }
+.geo-warn svg { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--warn); }
+.geo-warn strong { color: var(--warn); font-weight: 600; }

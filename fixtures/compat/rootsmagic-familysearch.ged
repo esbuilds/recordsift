@@ -1,0 +1,117 @@
+0 HEAD
+1 SOUR RootsMagic
+2 NAME RootsMagic
+2 VERS 10.0.5.0
+2 CORP RootsMagic, Inc.
+1 DEST RootsMagic
+1 DATE 9 DEC 2026
+1 FILE compat-rootsmagic.ged
+1 GEDC
+2 VERS 5.5.1
+2 FORM LINEAGE-LINKED
+1 CHAR UTF-8
+1 NOTE SYNTHETIC COMPATIBILITY FIXTURE. Every person and identifier here is invented.
+2 CONT Modelled on a FamilySearch Family Tree branch brought down with RootsMagic and exported with
+2 CONT "Extra details (RootsMagic specific)" on. Not a real export. Product and version strings are illustrative.
+2 CONT Sources for the structure:
+2 CONT - GEDCOM 5.5.1 specification (including LDS ordinances BAPL, ENDL, SLGC), https://gedcom.io/specifications/ged551.pdf
+2 CONT - _UID, _WEBTAG (NAME, URL), _TMPLT (FIELD, NAME, VALUE), _SUBQ, _BIBL, _DNA: webtrees custom tag registry,
+2 CONT   https://github.com/fisharebest/webtrees/blob/main/app/CustomTags/RootsMagic.php
+2 CONT - _FSFTID (FamilySearch Family Tree person id): https://github.com/fisharebest/webtrees/blob/main/app/CustomTags/FamilySearch.php
+0 @I1@ INDI
+1 NAME Ansel /Quillfeather/
+2 GIVN Ansel
+2 SURN Quillfeather
+1 SEX M
+1 _UID 1F2E3D4C5B6A49788796A5B4C3D2E1F00A1B
+1 _FSFTID XQ11-AAA
+1 BIRT
+2 DATE BEF 1803
+2 PLAC Example Parish, Yorkshire, England
+2 SOUR @S1@
+3 PAGE Baptisms 1800-1812, p. 7, no. 31
+3 QUAY 2
+3 _TMPLT
+4 FIELD
+5 NAME Page
+5 VALUE p. 7, no. 31
+1 CHR
+2 DATE 14 FEB 1803
+2 PLAC Example Parish, Yorkshire, England
+2 SOUR @S1@
+3 PAGE Baptisms 1800-1812, p. 7, no. 31
+3 QUAY 3
+1 DEAT
+2 DATE BET 1871 AND 1881
+2 PLAC Leeds, Yorkshire, England
+1 BAPL
+2 DATE 4 MAY 1994
+2 TEMP EXMPL
+2 STAT COMPLETED
+1 _WEBTAG
+2 NAME FamilySearch Family Tree (synthetic id)
+2 URL https://example.invalid/tree/person/XQ11-AAA
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Bettina /Orrery/
+2 GIVN Bettina
+2 SURN Orrery
+1 SEX F
+1 _UID 2A3B4C5D6E7F40818293A4B5C6D7E8F91B2C
+1 _FSFTID XQ11-BBB
+1 BIRT
+2 DATE CAL 1806
+1 BURI
+2 DATE 2 NOV 1869
+2 PLAC Leeds, Yorkshire, England
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Caspian /Quillfeather/
+1 SEX M
+1 _UID 3C4D5E6F708142A3B4C5D6E7F8091A2B3C4D
+1 _FSFTID XQ11-CCC
+1 BIRT
+2 DATE 30 SEP 1830
+2 PLAC Leeds, Yorkshire, England
+1 SLGC
+2 DATE 11 JUN 1995
+2 TEMP EXMPL
+2 FAMC @F1@
+1 FAMC @F1@
+0 @I4@ INDI
+1 NAME Dorothea /Quillfeather/
+1 SEX F
+1 _FSFTID XQ11-DDD
+1 BIRT
+2 DATE ABT 1833
+1 FAMC @F1@
+2 PEDI adopted
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 CHIL @I4@
+1 _UID 4D5E6F70819243B4C5D6E7F8091A2B3C4D5E
+1 MARR
+2 DATE 9 JUN 1829
+2 PLAC Leeds, Yorkshire, England
+2 SOUR @S2@
+3 PAGE FamilySearch Family Tree, person XQ11-AAA, viewed 1 Dec 2026
+0 @S1@ SOUR
+1 ABBR Example Parish baptisms
+1 TITL Example Parish, Yorkshire, baptism register 1800-1812 (synthetic)
+1 _SUBQ Example Parish baptisms.
+1 _BIBL Example Parish (Yorkshire). Baptism register, 1800-1812. Synthetic fixture.
+1 _TMPLT
+2 FIELD
+3 NAME Footnote
+3 VALUE Example Parish (Yorkshire), baptism register 1800-1812.
+2 FIELD
+3 NAME Bibliography
+3 VALUE Example Parish (Yorkshire). Baptism register, 1800-1812.
+1 _UID 5E6F708192A344C5D6E7F8091A2B3C4D5E6F
+0 @S2@ SOUR
+1 ABBR FamilySearch Family Tree
+1 TITL FamilySearch Family Tree (synthetic stand-in)
+1 _UID 6F708192A3B445D6E7F8091A2B3C4D5E6F70
+0 TRLR
