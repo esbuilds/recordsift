@@ -1,0 +1,53 @@
+name: How did my export go?
+description: Tell us how Recordsift handled a tree exported from your genealogy program. Please do not attach your file.
+title: "Export report: "
+labels: ["export report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying Recordsift with a real tree. **Please do not attach your GEDCOM or zip file, and do not paste names, dates or notes of living people.** Counts and short descriptions are enough. If we need a sample, we will ask you to make a small invented one.
+  - type: input
+    id: program
+    attributes:
+      label: Program and version you exported from
+      placeholder: e.g. Ancestry website, RootsMagic 10, Family Tree Maker 2019, MyHeritage, Gramps 5.2, Legacy 10
+    validations:
+      required: true
+  - type: input
+    id: how
+    attributes:
+      label: How you exported
+      placeholder: e.g. Trees > Export tree, File > Export > GEDCOM 5.5.1, with or without media
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where you opened it
+      options:
+        - Website (esbuilds.github.io/recordsift)
+        - Claude Desktop extension
+        - Local server on my computer
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Rough size of the tree
+      placeholder: e.g. about 2,000 people
+  - type: textarea
+    id: right
+    attributes:
+      label: What looked right
+      description: For example, did the checkup counts roughly match what you expected?
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What looked wrong or confusing
+      description: Missing people, wrong dates, sources that did not show up, warnings you did not understand, anything slow. Describe it without copying private details.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Computer and browser
+      placeholder: e.g. Windows 11 with Edge, macOS with Safari, iPad
