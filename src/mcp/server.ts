@@ -5,6 +5,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { z } from 'zod';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { getHeapStatistics } from 'node:v8';
 import { listDatasets, type Db, DEFAULT_DB_PATH } from '../core/db.ts';
 import * as S from '../core/service.ts';
 import { findResearchGaps, RULES } from '../core/rules.ts';
@@ -238,6 +239,9 @@ export async function main() {
   server.server.oninitialized = () => { setTimeout(() => { tree.get().catch(() => {}); }, WARM_UP_MS).unref(); };
   await server.connect(new StdioServerTransport());
   log(`ready (file: ${path}; possibly-living people: ${envIncludeLiving() ? 'included' : 'withheld'})`);
+  // Shows up in Claude Desktop's log, which helps when a large tree is refused for memory.
+  const h = getHeapStatistics();
+  log(`Node.js ${process.versions.node}, memory limit ${Math.round(h.heap_size_limit / 1048576)} MB, in use ${Math.round(h.used_heap_size / 1048576)} MB`);
 }
 /** Long enough for a client to list the tools after the handshake, short enough to be done before the first question. */
 const WARM_UP_MS = Number(process.env.RECORDSIFT_WARM_UP_MS ?? 1500);

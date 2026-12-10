@@ -268,7 +268,8 @@ test('a tree too large for the memory the process was given is refused, not left
   t.stderr?.on('data', (d) => { stderr += String(d); });
   await c.connect(t);
   clients.push(c);
-  const r = await c.callTool({ name: 'search_people', arguments: { query: 'Sullivan' } });
+  // If the server dies, show its own output: the reason is there, not in the client's "Connection closed".
+  const r = await c.callTool({ name: 'search_people', arguments: { query: 'Sullivan' } }).catch((err) => { throw new Error(`${err.message}\nserver stderr:\n${stderr.slice(-2000)}`); });
   const e = (r.structuredContent as any).error;
   assert.equal(e.code, 'no_database');
   assert.match(e.message, /^large\.ged holds a [\d.]+ MB family tree, which is more than this computer's memory allows the extension to load \(about [\d.]+ MB\)\. Export a smaller branch/);
