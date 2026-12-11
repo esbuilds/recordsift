@@ -76,7 +76,7 @@ test('the demo says what Recordsift is, where a file stays, and offers the Claud
   const seen = await record(context, baseURL!);
   await page.goto('/');
   const intro = page.locator('.intro');
-  await expect(intro.getByRole('heading', { level: 1 })).toHaveText('See what a family tree can prove');
+  await expect(intro.getByRole('heading', { level: 1 })).toHaveText('Find the weak spots in a family tree file');
   await expect(intro).toContainText('Recordsift reads a family tree file (GEDCOM) and gives it a checkup');
   await expect(intro).toContainText('This is an invented family');
   await expect(intro).toContainText('Your file never leaves this device');

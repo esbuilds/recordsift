@@ -1,6 +1,6 @@
 # Recordsift
 
-Recordsift opens a GEDCOM family tree file and shows what the tree can prove: which facts cite a source, which ones conflict, which dates cannot be right, and what the file did not carry. From that checkup you can explore a family graph, a life timeline and a journey map, and every fact links back to its citation and the original GEDCOM lines.
+Recordsift opens a GEDCOM family tree file and shows which facts cite a source, which ones conflict, which dates cannot be right, and what the file did not carry. From that checkup you can explore a family graph, a life timeline and a journey map, and every fact links back to its citation and the original GEDCOM lines.
 
 It reads `.ged` files and the `.zip` exports that Ancestry and GEDZIP produce. It does not edit your tree and it has no accounts.
 
@@ -67,7 +67,7 @@ npm run dev                 # http://localhost:5173, proxies /api to 5317
 ## Build the browser version
 
 ```bash
-npm run build:browser       # dist/browser: opens on "See what your family tree can prove"
+npm run build:browser       # dist/browser: opens on "Find the weak spots in your family tree file"
 npm run build:demo          # dist/demo: the same site, opening on the synthetic demo family
 npm run preview:demo        # serves dist/demo at http://127.0.0.1:5318
 ```

@@ -18,7 +18,7 @@ async function importFile(page: Page) {
 test('first run says what Recordsift is, that the file stays on this computer, and how to get a GEDCOM', async ({ page }) => {
   await page.goto('/');
   const welcome = page.locator('main.welcome');
-  await expect(welcome.getByRole('heading', { level: 1 })).toHaveText('See what your family tree can prove');
+  await expect(welcome.getByRole('heading', { level: 1 })).toHaveText('Find the weak spots in your family tree file');
   await expect(welcome).toContainText('Recordsift reads a family tree file (GEDCOM) and gives it a checkup');
   await expect(welcome).toContainText('Your file stays on this computer. Nothing is uploaded and there is no account.');
   await expect(page).toHaveTitle(/Recordsift/);

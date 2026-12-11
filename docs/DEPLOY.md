@@ -109,7 +109,7 @@ To update one, look up the new tag's commit (`git ls-remote --tags https://githu
 
 Both builds use relative paths for every script, style, font, worker and WebAssembly file, so the same files work at the root of a host or in a folder. The site has no server-side routing: view state lives in the query string of `index.html`.
 
-The demo is the front door because it shows the product with data already in it. Its bar has a "Check your own GEDCOM (stays in this browser)" button that opens the import dialog on the same page. `app/` is the same program without the demo family, for linking people straight to "See what your family tree can prove".
+The demo is the front door because it shows the product with data already in it. Its bar has a "Check your own GEDCOM (stays in this browser)" button that opens the import dialog on the same page. `app/` is the same program without the demo family, for linking people straight to "Find the weak spots in your family tree file".
 
 To look at the site on this computer exactly as Pages will serve it:
 

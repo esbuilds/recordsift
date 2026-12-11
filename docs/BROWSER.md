@@ -9,7 +9,7 @@ This document covers how the build works, what it stores, how it is hosted, and 
 | Command | Output | What it is |
 | --- | --- | --- |
 | `npm run build` | `dist/web` | UI for the local Node server. Unchanged: it calls `/api` over HTTP. |
-| `npm run build:browser` | `dist/browser` | No server. Opens on the "See what your family tree can prove" screen. |
+| `npm run build:browser` | `dist/browser` | No server. Opens on the "Find the weak spots in your family tree file" screen. |
 | `npm run build:demo` | `dist/demo` | The browser build, opening on the synthetic demo family with a "Demo data" label and a "Check your own GEDCOM (stays in this browser)" action. |
 
 To look at a build on this computer: `npm run preview:demo`, then open `http://127.0.0.1:5318`. (`node web/demo/serve.ts dist/browser` serves the other one.) During development, `npx vite --mode demo` runs the same thing with hot reload.

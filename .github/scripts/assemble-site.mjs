@@ -1,7 +1,7 @@
 // Puts the two browser builds together into the folder GitHub Pages publishes: dist/site.
 //
 //   dist/site/       the demo build (dist/demo): opens on the synthetic family's tree checkup
-//   dist/site/app/   the browser build (dist/browser): opens empty, on "See what your family tree can prove"
+//   dist/site/app/   the browser build (dist/browser): opens empty, on "Find the weak spots in your family tree file"
 //
 // Both builds use relative asset paths, so the folder works at the root of a host or under a project
 // sub-path such as https://esbuilds.github.io/recordsift/. Build first: npm run build:demo && npm run build:browser

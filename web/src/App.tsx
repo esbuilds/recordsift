@@ -228,7 +228,7 @@ export function App() {
       {!datasets && !loadError && <div className="loading page-msg">Loading…</div>}
       {datasets && datasets.length === 0 && (
         <main id="main" className="welcome">
-          <h1>See what your family tree can prove</h1>
+          <h1>Find the weak spots in your family tree file</h1>
           <p>{WHAT_IT_IS}</p>
           <p>{WHERE_IT_STAYS}{MODE === 'server' ? '' : ' It is gone when you close the tab unless you choose to keep it.'} You will see what was found in the file before anything is saved.</p>
           <div className="row">

@@ -74,7 +74,7 @@ test('the address without its closing slash is redirected, as on GitHub Pages', 
 test('app/ opens empty, and a GEDCOM from the file picker is checked there without a request leaving the folder', async ({ page }) => {
   const seen = await watch(page, `${SITE_BASE}app/`);
   await page.goto(`${SITE_URL}app/`);
-  await expect(page.getByRole('heading', { name: 'See what your family tree can prove' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Find the weak spots in your family tree file' })).toBeVisible();
   await expect(page.locator('.local-bar')).toContainText('Nothing is uploaded');
   await expect(page.locator('.local-bar')).not.toContainText('Demo data');
   await page.waitForLoadState('networkidle');

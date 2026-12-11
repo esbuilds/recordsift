@@ -52,7 +52,7 @@ export function DemoIntro({ onHide }: { onHide: () => void }) {
   return (
     <section className="intro" aria-labelledby="intro-title">
       <div className="intro-head">
-        <h1 id="intro-title">See what a family tree can prove</h1>
+        <h1 id="intro-title">Find the weak spots in a family tree file</h1>
         <button className="icon-btn" onClick={onHide} aria-label="Hide this introduction"><X aria-hidden /></button>
       </div>
       <p>{WHAT_IT_IS}</p>
