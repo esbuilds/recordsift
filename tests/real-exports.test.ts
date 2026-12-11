@@ -24,7 +24,8 @@ test('Gramps 6.0.8: the demo family after a Gramps import and GEDCOM export', ()
   // Two people were given whole-person citations before the round trip; Gramps keeps them at level 1.
   assert.deepEqual(r.facts.onWholeRecord, { people: 2, families: 0 });
   assert.match(r.headline, /% cite a source directly, 2 records cite one as a whole,/);
-  // Gramps kept one of Mary Sullivan's two births (the 1879 baptism), so the demo's conflict is gone.
+  // Gramps kept one of Mary Sullivan's two births (the 1879 baptism), so the demo's conflict is gone: its GEDCOM
+  // exporter writes only the main birth and death (Gramps bug 0012966).
   const mary = d.persons.find((p) => p.names.some((n) => n.full === 'Mae Sullivan'))!;
   assert.deepEqual(mary.events.filter((e) => e.tag === 'BIRT').map((e) => e.date?.raw), ['1879']);
   assert.equal(r.findings.byRule.conflicting_values.total, 0);
