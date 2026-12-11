@@ -81,6 +81,26 @@ test('chronology: event after burial is reported once, and not for posthumous or
   assert.equal(chrono('1 CREM\n2 DATE 1950\n1 OCCU Baker\n2 DATE 1960\n').total, 1, 'cremation counts as burial');
 });
 
+const parentAge = (parentBirth: string, childBirth: string, sex = 'F') => findResearchGaps(load(
+  `0 @M@ INDI\n1 NAME Mary /Test/\n1 SEX ${sex}\n1 BIRT\n2 DATE ${parentBirth}\n1 FAMS @F1@\n` +
+  `0 @C@ INDI\n1 NAME Frieda /Test/\n1 BIRT\n2 DATE ${childBirth}\n1 FAMC @F1@\n` +
+  `0 @F1@ FAM\n1 WIFE @M@\n1 CHIL @C@\n`), { datasetId: 't', rules: ['parent_child_dates'] });
+
+test('parent_child_dates: an approximate date that is implausible at its written value is flagged as doubtful', () => {
+  const young = parentAge('ABT 1880', '1885');
+  assert.equal(young.total, 1, 'mother "about 1880" with a child in 1885');
+  assert.equal(young.findings[0].severity, 'info');
+  assert.match(young.findings[0].explanation, /younger than 12 .* if the approximate date is close/);
+  const old = parentAge('ABT 1830', '1890');
+  assert.equal(old.total, 1, 'mother "about 1830" with a child in 1890');
+  assert.equal(old.findings[0].severity, 'info');
+  assert.match(old.findings[0].explanation, /older than 55 .* if the approximate date is close/);
+  assert.equal(parentAge('ABT 1880', '1895').total, 0, 'about 15 is plausible');
+  const exact = parentAge('1875', '1885');
+  assert.equal(exact.findings[0].severity, 'review', 'exact dates keep the firm finding');
+  assert.doesNotMatch(exact.findings[0].explanation, /approximate/);
+});
+
 test('rule list: descriptions exist for every rule and stay cautious', () => {
   assert.deepEqual(Object.keys(RULES), ['chronology', 'parent_child_dates', 'missing_citation', 'conflicting_values', 'reused_given_name', 'import_problem']);
   assert.match(RULES.chronology, /death or burial/);

@@ -26,11 +26,11 @@ test('report numbers on the demo file', () => {
     { total: 56, cited: 10, uncited: 46, pct: 18, onPeople: 46, onFamilies: 10, people: 30, families: 12 });
   assert.equal(r.facts.total, r.facts.cited + r.facts.uncited);
   // One conflict (Mary Sullivan, I9: births 1879 and ABT 1880), one chronology finding (John Sullivan, I3: burial
-  // 1914 before death 1915), one parent-age finding (I28: parent born 1875, child 1885). No reused given names.
+  // 1914 before death 1915), two parent-age findings for I28 (father born 1875, child 1885; and, as doubtful, mother born ABT 1880). No reused given names.
   assert.deepEqual(r.findings.byRule, {
-    conflicting_values: { total: 1, open: 1 }, chronology: { total: 1, open: 1 }, parent_child_dates: { total: 1, open: 1 }, reused_given_name: { total: 0, open: 0 },
+    conflicting_values: { total: 1, open: 1 }, chronology: { total: 1, open: 1 }, parent_child_dates: { total: 2, open: 2 }, reused_given_name: { total: 0, open: 0 },
   });
-  assert.equal(r.headline, '56 facts, 18% cite a source, 2 date checks need review');
+  assert.equal(r.headline, '56 facts, 18% cite a source, 3 date checks need review');
   assert.deepEqual(r.findings.groups.map((g) => g.personId).sort(), ['demo:I28', 'demo:I3', 'demo:I9']);
   const conflict = r.findings.groups.find((g) => g.personId === 'demo:I9')!.findings[0];
   assert.deepEqual(conflict.factIds.map((id) => r.factsById[id].date?.raw), ['1879', 'ABT 1880'], 'both values are kept side by side');
@@ -102,8 +102,8 @@ test('review marks survive a re-import; marks whose fact is gone are listed as o
 
   const marked = checkup(db, { datasetId: 'demo' });
   assert.deepEqual(marked.review.statusCounts, { unreviewed: 54, working_theory: 1, proven: 1, disproven: 0 });
-  assert.equal(marked.headline, '56 facts, 18% cite a source, 1 date check needs review', 'a finding marked fine no longer counts as open');
-  assert.equal(marked.findings.open, 1);
+  assert.equal(marked.headline, '56 facts, 18% cite a source, 2 date checks need review', 'a finding marked fine no longer counts as open');
+  assert.equal(marked.findings.open, 2);
   assert.deepEqual(personFactReviews(db, 'demo:I9').reviews[birth1879], { eventId: birth1879, status: 'proven', note: 'Baptism register seen' });
 
   // The same tree exported again: Mary gains an occupation ahead of her births (every later fact id shifts),
@@ -265,7 +265,7 @@ test('checkup endpoints', async () => {
   try {
     const r = await call('GET', '/api/checkup?dataset=demo');
     assert.equal(r.status, 200);
-    assert.equal(r.body.headline, '56 facts, 18% cite a source, 2 date checks need review');
+    assert.equal(r.body.headline, '56 facts, 18% cite a source, 3 date checks need review');
     assert.equal((await call('GET', '/api/checkup?dataset=nope')).status, 404);
     assert.equal((await call('PUT', '/api/checkup/home', { dataset: 'demo', personId: 'demo:I16' })).body.homePersonId, 'demo:I16');
     assert.equal((await call('GET', '/api/checkup?dataset=demo')).body.generations.length, 5);
@@ -276,7 +276,7 @@ test('checkup endpoints', async () => {
     assert.equal((await call('PUT', '/api/checkup/finding', { dataset: 'demo', key, status: 'intentional', note: 'n' })).body.status, 'intentional');
     assert.equal((await call('PUT', '/api/checkup/finding', { dataset: 'demo', key: 'x', status: 'intentional' })).status, 404);
     const log = await call('GET', '/api/checkup/log?dataset=demo&includeLiving=1');
-    assert.equal(log.body.meta.open, 2);
+    assert.equal(log.body.meta.open, 3);
     assert.equal(log.body.meta.workingTheories, 1);
     assert.deepEqual((await call('POST', '/api/checkup/orphans/clear', { dataset: 'demo' })).body, { removed: 0 });
     assert.equal((await call('POST', '/api/checkup/carry', { from: 'demo', to: 'demo' })).status, 400);

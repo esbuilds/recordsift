@@ -161,7 +161,7 @@ test.describe('on a phone-sized screen', () => {
     await expect(page.locator('.person-head h2')).toHaveText('John Sullivan');
     // Opening the person from a finding brings their panel up as well.
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.locator('.ck-finding', { hasText: 'younger than 12' }).getByRole('button', { name: 'Open Frieda Becker' }).tap();
+    await page.locator('.ck-finding', { hasText: 'Hans Becker would have been younger than 12' }).getByRole('button', { name: 'Open Frieda Becker' }).tap();
     await expect(page.locator('.person-head h2')).toHaveText('Frieda Becker');
     await expect(page.locator('.person-head h2')).toBeInViewport();
   });

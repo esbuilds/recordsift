@@ -128,7 +128,8 @@ test('research checks: rule, facts, cautious wording, approximate dates respecte
   assert.equal(chrono.length, 1);
   assert.deepEqual(chrono[0].factIds, [P('I3:e2'), P('I3:e1')]);
   const pc = r.findings.filter((f) => f.rule === 'parent_child_dates');
-  assert.deepEqual(pc.map((f) => f.personIds), [[P('I28'), P('I27')]], 'ABT 1880 mother is not flagged because the date is approximate');
+  assert.deepEqual(pc.map((f) => f.personIds), [[P('I28'), P('I27')], [P('I28'), P('I20')]]);
+  assert.deepEqual(pc.map((f) => f.severity), ['review', 'info'], 'the ABT 1880 mother is flagged only as doubtful');
   assert.equal(r.findings.filter((f) => f.rule === 'conflicting_values').length, 1);
   assert.ok(r.findings.every((f) => !/\bwrong\b/i.test(f.explanation)));
   const branch = findResearchGaps(db, { datasetId: 'demo', rootId: P('I16'), depth: 3, rules: ['missing_citation'] });

@@ -103,7 +103,7 @@ Hebrew and French Republican dates go through the Julian Day Number as well. `ra
 - French Republican: years 1 to 14 only, with leap years 3, 7 and 11 as observed, 30-day months VEND to FRUC and 5 or 6 complementary days (`COMP`). The leap-year rule for later years was never settled, so a later year stays `unparsed` rather than being projected.
 - Checked in `tests/calendars.test.ts` against known equivalences: 1 Tishrei 5785 = 3 Oct 2024, 5 Iyar 5708 = 14 May 1948, 14 Adar II 5784 = 24 Mar 2024, 1 Vendémiaire year 1 = 22 Sep 1792, 18 Brumaire year 8 = 9 Nov 1799, 10 Nivôse year 14 = 31 Dec 1805, and the first day of each Republican year.
 
-Research checks widen approximate dates by ±10 years (`APPROX_TOLERANCE`) and only flag an ordering problem when it holds under every reading of both dates (`a.lo >= b.hi`, bounds exclusive). Open-ended and unparsed dates never trigger chronology findings.
+Research checks widen approximate dates by ±10 years (`APPROX_TOLERANCE`) and only flag an ordering problem when it holds under every reading of both dates (`a.lo >= b.hi`, bounds exclusive). Open-ended and unparsed dates never trigger chronology findings. Parent ages are the one exception to widening alone: when a parent-age check fails only at the dates as written (a mother born "about 1880" with a child in 1885), it is still reported, with severity `info`, which the checkup shows as "doubtful, not impossible", and wording that says it holds only if the approximate date is close to right.
 
 ## Search
 

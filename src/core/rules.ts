@@ -77,13 +77,19 @@ function parentChild(db: Db, datasetId: string, p: PersonDoc, out: Finding[], ca
     const [cLo, cHi] = looseBounds(cb.date);
     const [pbLo, pbHi] = looseBounds(pb?.date);
     const name = parent.names[0]?.full ?? parent.id;
-    if (cHi !== null && pbLo !== null && cHi - pbLo < 12) {
-      out.push({ rule: 'parent_child_dates', category: 'needs review', severity: 'review', personIds: [p.id, parent.id], factIds: [cb.id, pb!.id], explanation: `${name} would have been younger than 12 at this child's birth (child ${fmt(cb)}, parent ${fmt(pb!)}).` });
-    }
+    // Firm finding when it holds under the widened reading of approximate dates; a doubtful one ('info')
+    // when it holds only at the dates as written, so "about 1880" with a child in 1885 is still raised.
+    const [tcLo, tcHi] = [cb.date!.lo, cb.date!.hi];
+    const [tpLo, tpHi] = [pb?.date?.lo ?? null, pb?.date?.hi ?? null];
+    const ageFinding = (firm: boolean, what: string) => out.push({
+      rule: 'parent_child_dates', category: 'needs review', severity: firm ? 'review' : 'info', personIds: [p.id, parent.id], factIds: [cb.id, pb!.id],
+      explanation: `${name} would have been ${what} at this child's birth${firm ? '' : ' if the approximate date is close to right'} (child ${fmt(cb)}, parent ${fmt(pb!)}).${firm ? '' : ' Possible only if it is off by several years.'}`,
+    });
+    if (cHi !== null && pbLo !== null && cHi - pbLo < 12) ageFinding(true, 'younger than 12');
+    else if (tcHi !== null && tpLo !== null && tcHi - tpLo < 12) ageFinding(false, 'younger than 12');
     const oldest = parent.sex.includes('F') && !parent.sex.includes('M') ? 55 : 75;
-    if (cLo !== null && pbHi !== null && cLo - pbHi > oldest) {
-      out.push({ rule: 'parent_child_dates', category: 'needs review', severity: 'review', personIds: [p.id, parent.id], factIds: [cb.id, pb!.id], explanation: `${name} would have been older than ${oldest} at this child's birth (child ${fmt(cb)}, parent ${fmt(pb!)}).` });
-    }
+    if (cLo !== null && pbHi !== null && cLo - pbHi > oldest) ageFinding(true, `older than ${oldest}`);
+    else if (tcLo !== null && tpHi !== null && tcLo - tpHi > oldest) ageFinding(false, `older than ${oldest}`);
     const grace = parent.sex.includes('F') && !parent.sex.includes('M') ? 0 : 1; // a father may die before the birth
     if (pd && surelyAfter(cb, pd, grace)) {
       out.push({ rule: 'parent_child_dates', category: 'needs review', severity: 'review', personIds: [p.id, parent.id], factIds: [cb.id, pd.id], explanation: `This child's ${fmt(cb)} appears to be after ${name}'s ${fmt(pd)}${grace ? ' by more than a year' : ''}.` });
