@@ -162,7 +162,7 @@ Errors come back as `isError: true` with `{ error: { code, message } }` (`not_fo
 
 1. **Smarter "possibly living"**: infer that someone is not living from their own dated events (a marriage in 1850 implies a birth before about 1835), so sparse old branches are not withheld as "Living person".
 2. **Source-centric view**: browse by source (a census, a register) and see every fact it supports, to spot unused or over-relied sources.
-3. **Real exports**: compatibility has only been checked with synthetic files. Reports from people importing their own Ancestry, RootsMagic, MyHeritage and other exports come next. If your file imports badly, the "Kept but not interpreted" list and the warnings from the import preview are the most useful thing to send, and neither contains names or dates.
+3. **Real exports**: compatibility has only been checked with synthetic files. Reports from people importing their own Ancestry, RootsMagic, MyHeritage and other exports come next. If you would like to help, [docs/TESTING-YOUR-EXPORT.md](docs/TESTING-YOUR-EXPORT.md) walks through exporting from each program, what to compare and how to report it without sending your tree.
 
 ## Manual acceptance checklist
 
@@ -189,6 +189,7 @@ Errors come back as `isError: true` with `{ error: { code, message } }` (`not_fo
 - `packaging/mcpb/README.md`: how the extension is built and what was verified.
 - `docs/BROWSER.md`: the in-browser build and static demo.
 - `docs/COMPATIBILITY.md`: what is read, kept or unsupported per genealogy program (verified with synthetic files modelled on each spec, not with real exports).
+- `docs/TESTING-YOUR-EXPORT.md`: a 20-minute check of Recordsift against a real export, written for testers who are not developers.
 - `docs/LOCAL-AI.md`: using the MCP server with a local model.
 - `docs/GEOCODING.md`: the optional place lookup.
 - `docs/DEPLOY.md`: how the site and the extension release are published.

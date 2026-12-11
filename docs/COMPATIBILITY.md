@@ -2,12 +2,12 @@
 
 Status on 9 December 2026: verified with synthetic files modelled on the spec, not real exports.
 
-Every row below is backed by a file in `fixtures/compat/` and assertions in `tests/compat.test.ts`. Those files were written by hand from public documentation of each program's GEDCOM structure and vendor tags (listed under Sources). Every person in them is invented. No file exported by Ancestry, FamilySearch, RootsMagic, MyHeritage, Gramps, Family Tree Maker or Legacy was used, so this page says what Recordsift does with the documented structure. A real export can contain things the public documentation does not mention. If yours does, the import preview lists it under "Kept but not interpreted", and nothing is dropped.
+Every row below is backed by a file in `fixtures/compat/` and assertions in `tests/compat.test.ts`. Those files were written by hand from public documentation of each program's GEDCOM structure and vendor tags (listed under Sources). Every person in them is invented. No file exported by Ancestry, FamilySearch, RootsMagic, MyHeritage, Gramps, Family Tree Maker or Legacy was used, so this page says what Recordsift does with the documented structure. A real export can contain things the public documentation does not mention. If yours does, the import preview lists it under "Kept as written, not used in the views", and nothing is dropped.
 
 ## The three outcomes
 
 - **Read**: interpreted and used by the views, search and research checks.
-- **Kept**: stored exactly as written, shown in the person's "original record" and counted in the import preview under "Kept but not interpreted". It drives no view and is not searchable.
+- **Kept**: stored exactly as written, shown in the person's "original record" and counted in the import preview under "Kept as written, not used in the views". It drives no view and is not searchable.
 - **Not supported**: something a user might expect that Recordsift does not do with this data.
 
 Nothing is discarded on import. A tag Recordsift has never heard of is kept.
@@ -44,7 +44,7 @@ Ancestry can deliver a tree as a `.zip` that holds the `.ged` plus media, and GE
 - Ancestry's zip layout. The zip reader accepts any zip with exactly one `.ged`, wherever it sits.
 - Programs not listed here (Family Historian, Reunion, webtrees, Heredis, Ahnenblatt and others). Standard GEDCOM 5.5.1 from them should import; their vendor tags will be kept.
 
-If you have an export that imports badly, the most useful report is the "Kept but not interpreted" list and the warnings from the import preview. Neither contains names or dates.
+If you have an export that imports badly, the most useful report is the list under "Kept as written, not used in the views" (tag names and counts only) and the warnings from the import preview. Warnings can quote text from the file, so set Privacy to "Mask everyone" before choosing the file, which hides quoted text in them. [TESTING-YOUR-EXPORT.md](TESTING-YOUR-EXPORT.md) walks a tester through the whole check.
 
 ## Sources
 
