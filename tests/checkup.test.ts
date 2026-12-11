@@ -65,6 +65,22 @@ test('what the file did not carry is counted from the import summary only', () =
   assert.deepEqual([d.mediaRecords, d.mediaLinks, d.unparsedDates, d.unresolvedPointers], [1, 1, 1, 1]);
 });
 
+test('citations on a whole person or family are counted apart from fact citations, not hidden', () => {
+  // Gramps writes most citations at level 1, on the person or family record, not under a fact.
+  const db = openDb(':memory:');
+  importText(db, '0 HEAD\n1 CHAR UTF-8\n0 @S1@ SOUR\n1 TITL Register\n' +
+    '0 @I1@ INDI\n1 NAME A /B/\n1 SOUR @S1@\n1 BIRT\n2 DATE 1900\n1 FAMS @F1@\n' +
+    '0 @I2@ INDI\n1 NAME C /B/\n1 BIRT\n2 DATE 1901\n1 FAMS @F1@\n' +
+    '0 @F1@ FAM\n1 HUSB @I1@\n1 WIFE @I2@\n1 SOUR @S1@\n1 MARR\n2 DATE 1925\n0 TRLR\n', 't');
+  const r = checkup(db, { datasetId: 't' });
+  assert.equal(r.facts.cited, 0, 'still only fact-level citations count as citing a fact');
+  assert.deepEqual(r.facts.onWholeRecord, { people: 1, families: 1 });
+  assert.equal(r.headline, '3 facts, 0% cite a source directly, 2 records cite one as a whole, 0 date checks need review');
+  assert.match(r.facts.definitions[1], /1 person and 1 family record have a citation attached to the whole record/);
+  // a file without whole-record citations keeps the short headline
+  assert.equal(checkup(demoDb(), { datasetId: 'demo' }).facts.onWholeRecord.people, 0);
+});
+
 test('home person is stored per dataset and is the default root for the per-generation counts', () => {
   const db = demoDb();
   assert.throws(() => setHomePerson(db, 'demo', 'other:I1'), /not in this dataset/);

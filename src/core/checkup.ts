@@ -37,7 +37,7 @@ interface Scan {
   familyFacts: Map<string, string[]>;
   deathRecorded: Set<string>;
   findings: Omit<CheckupFinding, 'status' | 'note'>[];
-  totals: { facts: number; cited: number; personFacts: number; familyFacts: number };
+  totals: { facts: number; cited: number; personFacts: number; familyFacts: number; wholePeople: number; wholeFamilies: number };
 }
 const scans = new Map<string, Scan>();
 
@@ -47,7 +47,7 @@ function scan(db: Db, datasetId: string): Scan {
   if (hit?.stamp === idx.stamp) return hit;
   const s: Scan = {
     stamp: idx.stamp, people: [], facts: new Map(), byKey: new Map(), personFacts: new Map(), familyFacts: new Map(),
-    deathRecorded: new Set(), findings: [], totals: { facts: 0, cited: 0, personFacts: 0, familyFacts: 0 },
+    deathRecorded: new Set(), findings: [], totals: { facts: 0, cited: 0, personFacts: 0, familyFacts: 0, wholePeople: 0, wholeFamilies: 0 },
   };
   const add = (events: Event[], bucket: Map<string, string[]>, ownerId: string) => {
     const keys = factKeys(datasetId, events);
@@ -69,9 +69,13 @@ function scan(db: Db, datasetId: string): Scan {
     docs.set(p.id, p);
     s.people.push(p.id);
     s.totals.personFacts += add(p.events, s.personFacts, p.id);
+    if (p.citations.length) s.totals.wholePeople++;
     if (p.events.some((e) => e.tag === 'DEAT' || e.tag === 'BURI' || e.tag === 'CREM')) s.deathRecorded.add(p.id);
   }
-  for (const f of idx.families.values() as Iterable<FamilyDoc>) s.totals.familyFacts += add(f.events, s.familyFacts, f.id);
+  for (const f of idx.families.values() as Iterable<FamilyDoc>) {
+    s.totals.familyFacts += add(f.events, s.familyFacts, f.id);
+    if (f.citations.length) s.totals.wholeFamilies++;
+  }
 
   const { out } = runRules(db, datasetId, s.people, new Set(CHECKUP_RULES), Infinity, docs);
   const used = new Map<string, number>();
@@ -340,8 +344,14 @@ export function checkup(db: Db, p: CheckupParams) {
   const { facts: total, cited } = s.totals;
   const dateOpen = byRule.chronology.open + byRule.parent_child_dates.open;
   const citedPercent = total ? Math.round((100 * cited) / total) : 0;
+  const { wholePeople, wholeFamilies } = s.totals;
+  const wholeRecords = wholePeople + wholeFamilies;
+  // Without this, a file that cites on whole records (Gramps does) reads as "0% cite a source" and looks broken.
+  const citeClause = wholeRecords
+    ? `${citedPercent}% cite a source directly, ${plural(wholeRecords, 'record cites', 'records cite')} one as a whole`
+    : `${citedPercent}% cite a source`;
   const headline = total
-    ? `${plural(total, 'fact', 'facts')}, ${citedPercent}% cite a source, ${dateOpen === 1 ? '1 date check needs review' : `${dateOpen} date checks need review`}`
+    ? `${plural(total, 'fact', 'facts')}, ${citeClause}, ${dateOpen === 1 ? '1 date check needs review' : `${dateOpen} date checks need review`}`
     : 'No facts are recorded in this file';
 
   return {
@@ -351,9 +361,11 @@ export function checkup(db: Db, p: CheckupParams) {
     facts: {
       total, cited, uncited: total - cited, citedPercent,
       people: s.people.length, families: idx.families.size, onPeople: s.totals.personFacts, onFamilies: s.totals.familyFacts,
+      /** People and family records with a citation attached to the record itself rather than to one of its facts. */
+      onWholeRecord: { people: wholePeople, families: wholeFamilies },
       definitions: [
         `A fact is one event or attribute recorded for a person (birth, death, residence, occupation and so on) or for a couple (marriage, divorce). This file has ${plural(s.totals.personFacts, 'fact', 'facts')} on ${plural(s.people.length, 'person', 'people')} and ${plural(s.totals.familyFacts, 'fact', 'facts')} on ${plural(idx.families.size, 'family record', 'family records')}. Names and parent links are not counted.`,
-        `"Cites a source" means at least one citation is attached to that fact itself: ${cited} of ${total}. A citation attached only to the person as a whole does not count, because the file does not say which fact it supports.`,
+        `"Cites a source" means at least one citation is attached to that fact itself: ${cited} of ${total}. A citation attached only to the person as a whole does not count, because the file does not say which fact it supports.${wholeRecords ? ` In this file ${plural(wholePeople, 'person', 'people')} and ${plural(wholeFamilies, 'family record', 'family records')} have a citation attached to the whole record. Some programs, Gramps among them, cite this way. A person's whole-record citations are listed under "General citations" when you open them.` : ''}`,
         `"Date checks" are the open findings under Chronology (${byRule.chronology.open} of ${byRule.chronology.total}) and Parent ages (${byRule.parent_child_dates.open} of ${byRule.parent_child_dates.total}). A finding stops counting once you mark it "Reviewed, fine" or "Intentional".`,
         'A cited fact is not a proven fact, and an uncited one is not wrong. These are counts of what the file records, not a score.',
       ],

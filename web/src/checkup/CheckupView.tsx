@@ -147,6 +147,9 @@ export function CheckupView({ datasetId, selectedId, onSelect, onEvidence, versi
           <div><dt>Facts recorded</dt><dd>{f.total}</dd></div>
           <div><dt>Cite a source</dt><dd>{f.cited} <span className="ck-of">of {f.total}</span></dd></div>
           <div><dt>No source cited</dt><dd>{f.uncited} <span className="ck-of">of {f.total}</span></dd></div>
+          {f.onWholeRecord.people + f.onWholeRecord.families > 0 && (
+            <div><dt>Records cited as a whole</dt><dd>{f.onWholeRecord.people + f.onWholeRecord.families} <span className="ck-of">of {f.people + f.families}</span></dd></div>
+          )}
           <div><dt>Conflicts kept</dt><dd>{fi.byRule.conflicting_values.total}</dd></div>
           <div><dt>Date checks open</dt><dd>{fi.byRule.chronology.open + fi.byRule.parent_child_dates.open} <span className="ck-of">of {fi.byRule.chronology.total + fi.byRule.parent_child_dates.total}</span></dd></div>
         </dl>

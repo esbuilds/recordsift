@@ -13,6 +13,8 @@ data/
 !fixtures/hostile.ged
 !fixtures/name-variants.ged
 !fixtures/compat/*.ged
+# Real program exports of the invented demo family only, listed one by one so a real tree put here stays ignored.
+!fixtures/real/gramps-6.ged
 # Family tree exports arrive as archives too (Ancestry .zip, GEDZIP .gdz). Tests build theirs in temp folders.
 *.zip
 *.gdz

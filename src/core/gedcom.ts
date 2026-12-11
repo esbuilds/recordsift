@@ -234,7 +234,10 @@ export function parseGedcom(buf: Uint8Array, fileName: string, datasetId?: strin
     if (!['INDI', 'FAM', 'SOUR'].includes(r.tag)) continue;
     const prefix = r.tag === 'INDI' ? '' : r.tag === 'FAM' ? 'fam:' : 'src:';
     let id = `${ds}:${prefix}${r.xref ? safe(r.xref) : `L${r.line}`}`;
-    if (!r.xref) warn({ severity: 'warning', code: 'missing_xref', message: `${r.tag} record has no identifier; assigned ${id}.`, line: r.line });
+    // GEDCOM 7 allows a record with no identifier when nothing points to it, so that is only a note there.
+    if (!r.xref) warn(gedcomVersion?.startsWith('7')
+      ? { severity: 'info', code: 'missing_xref', message: `${r.tag} record has no identifier, which GEDCOM 7 allows when nothing points to it; assigned ${id}.`, line: r.line }
+      : { severity: 'warning', code: 'missing_xref', message: `${r.tag} record has no identifier; assigned ${id}.`, line: r.line });
     if (used.has(id)) {
       warn({ severity: 'warning', code: 'duplicate_xref', message: `Identifier ${r.xref} is defined more than once; the later record was kept separately as ${id}~L${r.line} and is not linked by pointers.`, line: r.line, xref: r.xref });
       id = `${id}~L${r.line}`;

@@ -2,6 +2,8 @@
 
 Status on 9 December 2026: verified with synthetic files modelled on the spec, not real exports.
 
+Since 11 December 2026 there is also one real export, from Gramps, described under [Real exports](#real-exports).
+
 Every row below is backed by a file in `fixtures/compat/` and assertions in `tests/compat.test.ts`. Those files were written by hand from public documentation of each program's GEDCOM structure and vendor tags (listed under Sources). Every person in them is invented. No file exported by Ancestry, FamilySearch, RootsMagic, MyHeritage, Gramps, Family Tree Maker or Legacy was used, so this page says what Recordsift does with the documented structure. A real export can contain things the public documentation does not mention. If yours does, the import preview lists it under "Kept as written, not used in the views", and nothing is dropped.
 
 ## The three outcomes
@@ -24,6 +26,16 @@ Nothing is discarded on import. A tag Recordsift has never heard of is kept.
 | Legacy Family Tree (GEDCOM 5.5.1, `CHAR ANSI`) | `fixtures/compat/legacy.ged` | Windows-1252 text, `_FREL`/`_MREL` (Biological, Foster), `SEX U`, `FROM … TO …`, an impossible date (`30 FEB 1941`) kept as written and flagged rather than guessed | `_TODO` with `_CAT`, `_LOCL`, `_RDATE`, `_CDATE`; `_PRIV`; `_TAG`; `_UID`; `_FSFTID`; `_FGRAVE`; `_VERI`; `ADDR` with `_NAME`, `_EMAIL`, `_SORT`, `_LIST1`; `CHIL._STAT` (Twin); `MARR._STAT`; `_NONE`; `SOUR._ITALIC`, `_PAREN`, `MEDI`; `OBJE` with `_PRIM`, `_SCBK`, `_TYPE`, `_DATE`; `_EVENT_DEFN` and `_PLAC_DEFN` records | `_PRIV` does not hide anything: use Recordsift's own privacy mode. `_NONE` ("no children") is not reported as a stated fact. To-do items are not listed. Twin status is not shown |
 | GEDCOM 7.0 | `fixtures/compat/gedcom7.ged` | UTF-8 without a `CHAR` line, several `NAME`s with `TYPE`, `@VOID@` pointers as "explicitly unknown" (no placeholder person is created), `DATE.PHRASE`, `AGE`, `FRENCH_R` dates, `FAMC.PEDI`, `SNOTE` pointers resolved to the note text, `MAP` coordinates, citation PAGE, QUAY and `DATA.TEXT` | `UID`, `EXID` with `TYPE`, documented extension tags (`_FSFTID`), `NAME.TRAN`, `DATE.TIME`, `SDATE`, `PLAC.LANG`, `PLAC.TRAN`, `PLAC.EXID`, citation `EVEN`/`ROLE`, `NO` (stated non-events), `ASSO`, `FAMC.STAT`, `CREA`, `HUSB.PHRASE`, `OBJE` records | Translations and transliterations are not searchable. A stated non-event (`NO NATU`) is not shown as a fact. Associations are not drawn. `HEAD.SCHMA` is not used to resolve extension tags |
 
+## Real exports
+
+These files were written by the program itself. Every person in them is invented: each is Recordsift's demo family (`fixtures/demo.ged`) imported into the program and exported again. Assertions are in `tests/real-exports.test.ts`.
+
+| Program | Fixture | How it was made | What it showed |
+| --- | --- | --- | --- |
+| Gramps 6.0.8 (macOS) | `fixtures/real/gramps-6.ged` | The demo with whole-person citations added to two people, imported with `Gramps -i demo-plus.ged -e gramps-6.ged`. Two lines were edited afterwards: `HEAD.FILE` and the media `FILE` path, which Gramps had written as absolute paths on the machine that made the file. | People, families and sources match the demo, with no warnings. Gramps keeps citations on the person record itself (level 1), which Recordsift now counts separately from fact citations. Of Mary Sullivan's two birth records only the 1879 baptism came back, so the second birth, its census citation and the conflict between them were lost in the round trip. Whether the import or the export dropped it was not checked. |
+
+Gramps's own sample tree (2,157 invented people, shipped with Gramps) was also run through Recordsift without being added to the repository, because it is GPL-licensed. People (2,157), families (762) and sources (4) matched Gramps's own counts, with no warnings. 2,827 of its 2,839 citations are on whole person or family records.
+
 ## Things that hold for every source
 
 - **Dates.** Uncertain dates stay uncertain (`ABT`, `BEF`, `BET`, `FROM`/`TO`, `INT`). A date that cannot be read is kept as written and listed in the import warnings. Nothing is rounded to a precise day.
@@ -38,7 +50,7 @@ Ancestry can deliver a tree as a `.zip` that holds the `.ged` plus media, and GE
 
 ## What has not been checked
 
-- No real export from any of these programs. Header strings such as product names and version numbers in the fixtures are illustrative.
+- No real export from Ancestry, FamilySearch, RootsMagic, MyHeritage, Family Tree Maker or Legacy, and from Gramps only the round trip above. Header strings such as product names and version numbers in the fixtures are illustrative.
 - RootsMagic's sort date (`_SDATE`) and colour (`_COLOR`) tags are left out of the fixture: the RootsMagic support page that names them refuses automated fetching, so their placement could not be read. They would be kept like any other tag.
 - Whether Legacy writes `_EVENT_DEFN` and `_PLAC_DEFN` at level 0 or under `HEAD`. The fixture uses level 0; either way they are kept.
 - Ancestry's zip layout. The zip reader accepts any zip with exactly one `.ged`, wherever it sits.

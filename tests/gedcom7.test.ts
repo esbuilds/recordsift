@@ -130,3 +130,10 @@ test('"@@" before the version is known, or with no header, only loses the leadin
   const d = parseGedcom(Buffer.from(['0 @I1@ INDI', '1 NAME Test /Person/', '1 NOTE @@a b@@c', '0 TRLR'].join('\n')), 'nohead.ged', 'nh');
   assert.equal(d.persons[0].notes[0], '@a b@@c');
 });
+
+test('a record with no identifier is a note in GEDCOM 7, which allows it, and a warning in 5.5.1', () => {
+  const sev = (vers: string) => parseGedcom(Buffer.from(`0 HEAD\n1 GEDC\n2 VERS ${vers}\n0 INDI\n1 NAME A /B/\n0 TRLR\n`), 'x.ged', 'x')
+    .summary.warnings.filter((w) => w.code === 'missing_xref').map((w) => w.severity);
+  assert.deepEqual(sev('7.0'), ['info']);
+  assert.deepEqual(sev('5.5.1'), ['warning']);
+});
