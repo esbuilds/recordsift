@@ -1,6 +1,6 @@
 // Browser mode: the static demo build, with no API server. Everything a person loads is checked in the page.
 // Build first (npm run build:demo), then: npm run test:browser
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { test, expect, type BrowserContext, type Page } from '@playwright/test';
 
@@ -41,10 +41,10 @@ function expectOnlyOwnStaticFiles(seen: Seen[], baseURL: string) {
   }
 }
 
-async function importOwnFile(page: Page, file: string, name: string) {
+async function importOwnFile(page: Page, file: Parameters<Page['setInputFiles']>[1], name: string) {
   await page.getByRole('button', { name: 'Check your own GEDCOM (stays in this browser)' }).click();
   await expect(page.getByRole('heading', { name: 'Import and manage data' })).toBeVisible();
-  await page.locator('input[type=file]').setInputFiles(file);
+  await page.locator('input[type=file]').setInputFiles(file as string);
   await expect(page.getByRole('heading', { name: 'Review before importing' })).toBeVisible({ timeout: 120_000 });
   await page.getByLabel('Name for this tree').fill(name);
   await page.getByRole('button', { name: /^(Import|Replace tree)$/ }).click();
@@ -328,5 +328,24 @@ test('a 20,000-person file imports in the page (needs: npm run gen:large -- 2000
   const t4 = Date.now();
   console.log(`[measure] 20k file (${(statSync(LARGE).size / 1048576).toFixed(1)} MB): read+parse to review ${t1 - t0} ms, commit to usable ${t2 - t1 - 0} ms (includes typing the name), first search ${t3 - t2} ms, first graph ${t4 - t3} ms`);
   expect(seen.slice(beforeImport).filter((r) => !/\/assets\//.test(r.url))).toEqual([]);
+  expectOnlyOwnStaticFiles(seen, baseURL!);
+});
+
+test('a file without coordinates still gets a map: places are matched by name offline, from the build\'s own place list', async ({ page, context, baseURL }) => {
+  const seen = await record(context, baseURL!);
+  await page.goto('/');
+  await expect(page.locator('.person-head h2')).toHaveText('Mary Sullivan');
+  // Most exports carry no MAP/LATI/LONG; take them out of the demo family.
+  const bare = readFileSync(DEMO, 'utf8').split('\n').filter((l) => !/^\d (MAP|LATI|LONG)\b/.test(l)).join('\n');
+  await importOwnFile(page, { name: 'no-coords.ged', mimeType: 'text/plain', buffer: Buffer.from(bare) }, 'No coordinates');
+  await page.getByLabel('Name', { exact: true }).fill('Mary Sullivan');
+  await page.locator('.result').first().click();
+  await page.getByRole('tab', { name: 'Journey map' }).click();
+  const queue = page.locator('.queue');
+  await expect(queue).toContainText('Matched by name');
+  await expect(queue.locator('.queue-basis')).toContainText(['Boston', 'GeoNames']);
+  await expect(page.locator('.leaflet-interactive').first()).toBeVisible();
+  // A bare name stays for the person to place.
+  await expect(queue.locator('.queue-row', { hasText: 'Springfield' })).toContainText(/several places have this name|may be ambiguous/);
   expectOnlyOwnStaticFiles(seen, baseURL!);
 });

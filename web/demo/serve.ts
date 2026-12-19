@@ -16,7 +16,7 @@ const port = Number(process.argv[3] ?? process.env.PORT ?? 5318);
 const base = ['', ...(process.argv[4] ?? '').split('/').filter(Boolean), ''].join('/') || '/';
 const MIME: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm',
-  '.svg': 'image/svg+xml', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml', '.json': 'application/json', '.tsv': 'text/tab-separated-values; charset=utf-8', '.png': 'image/png', '.woff2': 'font/woff2',
 };
 
 createServer(async (req, res) => {

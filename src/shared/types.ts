@@ -138,7 +138,7 @@ export interface PlaceDoc {
   lat: number | null;
   lon: number | null;
   coordBasis: string | null; // e.g. "MAP/LATI/LONG in imported file", or the user's stated basis
-  coordSource: 'import' | 'manual' | 'geocoder' | null;
+  coordSource: 'import' | 'manual' | 'geocoder' | 'gazetteer' | null; // gazetteer: matched by name in the UI, never stored
 }
 
 export type Severity = 'error' | 'warning' | 'info';

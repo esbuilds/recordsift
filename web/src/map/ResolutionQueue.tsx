@@ -10,7 +10,7 @@ import { GeocodeLookup } from './geocodeLookup.tsx';
 
 export type PlaceEvents = { key: string; who: string; items: { id: string; label: string; date: string }[] }[];
 
-export function ResolutionQueue({ places, unlocatedIds, eventsAt, onSaved }: { places: Place[]; unlocatedIds: Set<string>; eventsAt: (placeId: string) => PlaceEvents; onSaved: () => void }) {
+export function ResolutionQueue({ places, ambiguous, unlocatedIds, eventsAt, onSaved }: { places: Place[]; ambiguous: Set<string>; unlocatedIds: Set<string>; eventsAt: (placeId: string) => PlaceEvents; onSaved: () => void }) {
   const m = useMask();
   const [editing, setEditing] = useState<string | null>(null);
   const [lat, setLat] = useState(''), [lon, setLon] = useState(''), [basis, setBasis] = useState('');
@@ -32,6 +32,7 @@ export function ResolutionQueue({ places, unlocatedIds, eventsAt, onSaved }: { p
   const shown = showAll ? queue : queue.slice(0, 50);
   const manual = places.filter((p) => p.coordSource === 'manual');
   const geocoded = places.filter((p) => p.coordSource === 'geocoder');
+  const matched = places.filter((p) => p.coordSource === 'gazetteer');
   const undo = async (id: string) => {
     setErr(null);
     try {
@@ -84,7 +85,7 @@ export function ResolutionQueue({ places, unlocatedIds, eventsAt, onSaved }: { p
         {shown.map((p) => (
           <li key={p.id} className="queue-row">
             <div className="queue-place">
-              <span className="queue-name">{m.place(p.raw)}{!p.raw.includes(',') && <span className="tag">may be ambiguous</span>}{unlocatedIds.has(p.id) && <span className="tag">in this view</span>}</span>
+              <span className="queue-name">{m.place(p.raw)}{ambiguous.has(p.id) ? <span className="tag">several places have this name</span> : !p.raw.includes(',') && <span className="tag">may be ambiguous</span>}{unlocatedIds.has(p.id) && <span className="tag">in this view</span>}</span>
               {eventLines(p)}
             </div>
             {editing === p.id ? form(p) : looking === p.id && canLookUp
@@ -127,6 +128,23 @@ export function ResolutionQueue({ places, unlocatedIds, eventsAt, onSaved }: { p
               {eventLines(p)}
             </div>
             <button className="btn btn-sm" onClick={() => undo(p.id)}>Undo</button></li>
+        ))}</ul>
+      </>}
+      {matched.length > 0 && <>
+        <h4>Matched by name <span className="count num">{matched.length}</span></h4>
+        <p className="small muted">Your file has no coordinates for these, so they were matched to a town of the same name in a place list that ships with the app. Nothing was sent anywhere and nothing is saved. Check them: a wrong match can be corrected by assigning coordinates. Place data: GeoNames (geonames.org), CC BY 4.0.</p>
+        <ul className="plain">{matched.map((p) => (
+          <li key={p.id} className="queue-row">
+            <div className="queue-place">
+              <span className="queue-name">{m.place(p.raw)}</span>
+              <dl className="queue-basis">
+                <dt>Coordinates</dt><dd className="num">{m.on ? '[hidden]' : `${p.lat}, ${p.lon}`}</dd>
+                <dt>Basis</dt><dd>{m.text(p.coordBasis)}</dd>
+              </dl>
+              {eventLines(p)}
+            </div>
+            {editing === p.id ? form(p) : <button className="btn btn-sm" onClick={() => { setEditing(p.id); setLooking(null); setErr(null); }}>Assign coordinates</button>}
+          </li>
         ))}</ul>
       </>}
       {err && editing == null && <div className="callout callout-error" role="alert">{err}</div>}

@@ -1,5 +1,15 @@
 # Place lookup (geocoding)
 
+## Offline matching by name (all builds)
+
+Most exports have no MAP/LATI/LONG. When the Journey map finds places without coordinates, it loads `gazetteer.tsv` (a GeoNames extract of towns with 1,000+ people, about 3.5 MB compressed) from the app's own static files and matches each place's text in the page: the country from the last part, a state or province if one is named, then the first part that is a town of that name. Nothing is sent anywhere.
+
+- A match is shown on the map and under "Matched by name" with a basis that says where it came from. It is not saved; coordinates from the file or entered by hand always win, and "Assign coordinates" corrects a wrong match.
+- When the same name fits places far apart and none is clearly the main one, the place stays in the queue tagged "several places have this name". A bare name with no country or region (`St. Mary's`) is only matched if it is a city of 100,000+ people.
+- Not handled: historical names and borders, counties or parishes on their own, spelling variants. Code: `src/core/gazetteer.ts`, tests in `tests/gazetteer.test.ts`. Refresh the data with `node scripts/build-gazetteer.ts`.
+
+## Online lookup (desktop app only)
+
 Recordsift can ask an online service where a place is. This is optional and off by default. It exists only when Recordsift runs as a local server; the browser build has no lookup. With it off, the app makes no lookup requests and everything else works as before, including entering coordinates by hand.
 
 Code: `src/core/geocode.ts` (rules and provider), `src/core/db.ts` (tables), `src/server/route.ts` (endpoints), `web/src/map/ResolutionQueue.tsx`, `web/src/map/geocodePanel.tsx`, `web/src/map/geocodeLookup.tsx` (UI), `tests/geocode.test.ts`, `tests/geocode-http.test.ts`.

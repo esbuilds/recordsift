@@ -17,6 +17,11 @@ import { MiniTimeline } from './map/MiniTimeline.tsx';
 import { useHoverLink, type Hover } from './shell/hover.tsx';
 import './map/map.css';
 import { ResolutionQueue, type PlaceEvents } from './map/ResolutionQueue.tsx';
+import { gazetteerBasis, matchPlace, parseGazetteer, type Gazetteer, type GazMatch } from '../../src/core/gazetteer.ts';
+
+// Loaded once, from this site's own static files, only when some place has no coordinates.
+let gazetteer: Promise<Gazetteer> | null = null;
+const loadGazetteer = () => (gazetteer ??= fetch(`${import.meta.env.BASE_URL}gazetteer.tsv`).then((r) => { if (!r.ok) throw new Error(`gazetteer ${r.status}`); return r.text(); }).then(parseGazetteer).catch((e) => { gazetteer = null; throw e; }));
 
 // Okabe-Ito: distinguishable with common colour-vision deficiencies. Colour is never the only cue (popups list names and event types).
 const PALETTE = ['#0072B2', '#D55E00', '#009E73', '#CC79A7', '#E69F00', '#56B4E9', '#7f7f7f', '#000000'];
@@ -45,7 +50,8 @@ export function MapView({ datasetId, personId, eventId, onEvent, years, onYears,
   const reduced = useReducedMotion();
   const [reveal, setReveal] = useState(false);
   const [data, setData] = useState<TimelineData | null>(null);
-  const [places, setPlaces] = useState<Place[]>([]);
+  const [stored, setPlaces] = useState<Place[]>([]);
+  const [matches, setMatches] = useState<Map<string, GazMatch>>(new Map());
   const [colorBy, setColorBy] = useState<'person' | 'type'>('person');
   const [sequence, setSequence] = useState(false);
   const [seqFor, setSeqFor] = useState<string>('focus'); // 'focus' | 'all' | person id
@@ -74,6 +80,20 @@ export function MapView({ datasetId, personId, eventId, onEvent, years, onYears,
   }, [personId, placesVersion]);
   useEffect(() => { api<Place[]>(`/api/places?${qs({ dataset: datasetId })}`).then(setPlaces).catch((e) => setError(e.message)); }, [datasetId, placesVersion]);
   useEffect(() => { setPlaying(false); setSeqFor('focus'); }, [personId]);
+  useEffect(() => {
+    const open = stored.filter((p) => p.lat == null);
+    if (!open.length) { setMatches(new Map()); return; }
+    let live = true;
+    loadGazetteer().then((g) => {
+      if (live) setMatches(new Map(open.flatMap((p) => { const r = matchPlace(p.raw, g); return r ? [[p.id, r] as const] : []; })));
+    }).catch(() => {}); // without the file the map works as before: hand entry only
+    return () => { live = false; };
+  }, [stored]);
+  // Places without coordinates get the offline match for display only; the database is not changed.
+  const places = useMemo(() => stored.map((p): Place => {
+    const r = p.lat == null ? matches.get(p.id) : undefined;
+    return r?.kind === 'match' ? { ...p, lat: r.lat, lon: r.lon, coordSource: 'gazetteer', coordBasis: gazetteerBasis(r) } : p;
+  }), [stored, matches]);
 
   const showMap = !m.on || reveal;
   useEffect(() => {
@@ -164,7 +184,7 @@ export function MapView({ datasetId, personId, eventId, onEvent, years, onYears,
       }
       return {
         title: m.place(p.raw), coords: m.on ? null : `${p.lat!.toFixed(4)}, ${p.lon!.toFixed(4)}`,
-        source: p.coordSource === 'manual' ? 'entered by hand' : p.coordSource === 'geocoder' ? 'from an online lookup you accepted' : 'from the imported file',
+        source: p.coordSource === 'manual' ? 'entered by hand' : p.coordSource === 'geocoder' ? 'from an online lookup you accepted' : p.coordSource === 'gazetteer' ? 'matched by name, not from your file' : 'from the imported file',
         basis: p.coordBasis ? m.text(p.coordBasis) : null, people: [...people.values()],
       };
     };
@@ -388,7 +408,7 @@ export function MapView({ datasetId, personId, eventId, onEvent, years, onYears,
         {!sequence && <span className="lg-item"><span className="map-count map-count-key">3</span>nearby places grouped at this zoom: zoom in or select to separate</span>}
         <span className="lg-item">Marker size grows with the number of events at a place. Open a marker for the list.</span>
       </div>
-      <ResolutionQueue places={places} unlocatedIds={new Set(unlocated.map((e) => e.place!.id))} eventsAt={eventsAt} onSaved={onPlacesChanged} />
+      <ResolutionQueue places={places} ambiguous={new Set([...matches].filter(([, r]) => r.kind === 'ambiguous').map(([id]) => id))} unlocatedIds={new Set(unlocated.map((e) => e.place!.id))} eventsAt={eventsAt} onSaved={onPlacesChanged} />
     </div>
   );
 }

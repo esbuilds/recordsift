@@ -28,6 +28,7 @@ Tools used only to build and test (Vite 8.4.2, Rolldown 1.4.0, TypeScript, Playw
 | leaflet | 1.9.4 | BSD-2-Clause | desktop UI, browser build, demo |
 | topojson-client | 3.1.0 | ISC | desktop UI, browser build, demo |
 | world-atlas | 2.0.2 | ISC | desktop UI, browser build, demo |
+| GeoNames place data (`gazetteer.tsv`) | built 2026-12-19 | CC BY 4.0 | desktop UI, browser build, demo |
 | @fontsource-variable/geist | 5.3.1 | OFL-1.1 | desktop UI, browser build, demo |
 | @fontsource-variable/geist-mono | 5.3.1 | OFL-1.1 | desktop UI, browser build, demo |
 | @sqlite.org/sqlite-wasm | 3.54.1-build1 | Apache-2.0 | browser build, demo |
@@ -512,3 +513,7 @@ The npm packaging of SQLite WebAssembly (https://github.com/sqlite/sqlite-wasm) 
 
    END OF TERMS AND CONDITIONS
 ```
+
+## GeoNames
+
+`gazetteer.tsv` is an extract of GeoNames (https://www.geonames.org): `cities1000`, `admin1CodesASCII` and `countryInfo`, licensed under Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: only name, Latin-script alternate names of towns with 15,000+ people, country, first-level region, coordinates rounded to three decimals and population are kept. Built by `scripts/build-gazetteer.ts`.
