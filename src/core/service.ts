@@ -4,7 +4,7 @@ import type { Db } from './db.ts';
 import { norm, tx } from './db.ts';
 import { PHONETIC_VERSION, phoneticCodes } from './phonetic.ts';
 import { sortYear } from './dates.ts';
-import { birthNotSettled, possiblyLiving, type LifeEvent } from '../shared/living.ts';
+import { hasDatedBirth, hasDeath, possiblyLiving, type LifeEvent } from '../shared/living.ts';
 import type {
   Citation, DatasetInfo, Event, FamilyDoc, ParentLink, ParsedDate, Pedigree, PersonDoc, PersonRef, PlaceDoc, SourceDoc,
 } from '../shared/types.ts';
@@ -91,11 +91,12 @@ export function livingAmong(db: Db, ids: string[], now: Date = new Date()): Set<
     }
   };
   load(ids);
-  // Most people are settled by their own record. Only someone with no dated birth needs their families read.
-  const living = new Set([...events].filter(([, own]) => possiblyLiving({ events: own }, now) || birthNotSettled(own)).map(([id]) => id));
-  const open = [...living].filter((id) => birthNotSettled(events.get(id)!)).map((id) => {
+  // A recorded death settles it. Everyone else needs their marriages read, and only someone with no dated birth their relatives.
+  const living = new Set([...events].filter(([, own]) => !hasDeath(own)).map(([id]) => id));
+  const open = [...living].map((id) => {
     const idx = index(db, dataset.get(id)!);
     const families = (idx.partnerFams.get(id) ?? []).map((f) => idx.families.get(f)!);
+    if (hasDatedBirth(events.get(id)!)) return { id, families, parents: [], others: [] };
     const parents = (idx.parentsOf.get(id) ?? []).map((l) => l.parentId);
     const others = [...families.flatMap((f) => [...f.partners, ...f.children]), ...(idx.childrenOf.get(id) ?? []).map((l) => l.childId)].filter((r) => r !== id);
     return { id, families, parents, others };

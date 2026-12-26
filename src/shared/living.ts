@@ -5,7 +5,8 @@
 // A person is treated as possibly living unless one of these holds:
 //   1. A death, burial or cremation is recorded, dated or not.
 //   2. A birth is dated, and the latest birth it allows is at least 110 years ago (the common genealogy convention,
-//      also used by FamilySearch). With several dated births, every one of them has to be that old.
+//      also used by FamilySearch). With several dated births, every one of them has to be that old. An event of theirs
+//      more than 110 years after the birth (born 1850, living somewhere in 1995) means one date is wrong, so it withholds.
 //   3. No birth is dated, but the person took part in a dated event that old. A marriage in 1850 means a birth before 1839.
 //      Birth is inferred only when nothing disagrees: every other dated event of theirs, and every dated birth of a
 //      parent, partner or child, has to be that old too, and a parent has to be old enough for the event. One recent date, or one that gives no latest year
@@ -41,11 +42,12 @@ export interface LifeFacts {
 
 /** An empty or "unknown" date says nothing. Text that could not be read does say something, just not what. */
 const isDated = (d: ParsedDate | null): d is ParsedDate => !!d && d.kind !== 'unknown';
-/** No death and no dated birth in their own events: the answer also depends on their marriages and close relatives. */
-export const birthNotSettled = (own: LifeEvent[]) => !own.some((e) => DEATH_TAGS.has(e.tag) || (e.tag === 'BIRT' && isDated(e.date)));
+export const hasDeath = (own: LifeEvent[]) => own.some((e) => DEATH_TAGS.has(e.tag));
+/** With no dated birth, the answer also depends on close relatives. */
+export const hasDatedBirth = (own: LifeEvent[]) => own.some((e) => e.tag === 'BIRT' && isDated(e.date));
 
 export function possiblyLiving(p: LifeFacts, now: Date = new Date()): boolean {
-  if (p.events.some((e) => DEATH_TAGS.has(e.tag))) return false;
+  if (hasDeath(p.events)) return false;
   const year = now.getUTCFullYear() + (now.getUTCMonth() + 1) / 12;
   // The latest year the date allows, so an uncertain date errs towards "possibly living". Approximate dates are
   // widened by the same tolerance the research checks use (ABT 1915 may be 1925).
@@ -55,7 +57,11 @@ export function possiblyLiving(p: LifeFacts, now: Date = new Date()): boolean {
   };
   const dated = p.events.filter((e): e is { tag: string; date: ParsedDate } => isDated(e.date));
   const births = dated.filter((e) => e.tag === 'BIRT');
-  if (births.length) return !births.every((e) => longAgo(e.date));
+  if (births.length) {
+    const latestBirth = Math.max(...births.map((e) => looseBounds(e.date)[1] ?? Infinity));
+    const tooLate = dated.some((e) => e.tag !== 'BIRT' && (looseBounds(e.date)[0] ?? -Infinity) - latestBirth > LIVING_YEARS);
+    return tooLate || !births.every((e) => longAgo(e.date));
+  }
   const parents = (p.parentBirths ?? []).filter(isDated);
   return !(
     dated.some((e) => PRESENT_TAGS.has(e.tag))
