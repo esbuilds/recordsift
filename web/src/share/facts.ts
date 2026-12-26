@@ -11,6 +11,7 @@ export interface PersonFacts extends LifeSubject {
   death: ParsedDate | null;
   /** exact: any DEAT, BURI or CREM event, dated or not */
   deathRecorded: boolean;
+  possiblyLiving: boolean;
   facts: number;
   cited: number;
 }
@@ -26,6 +27,7 @@ export function personFacts(d: Pick<PersonDetail, 'person'>): PersonFacts {
     birth: p.ref.birth,
     death: p.ref.death,
     deathRecorded: p.events.some((e) => DEATH_TAGS.has(e.tag)),
+    possiblyLiving: p.ref.possiblyLiving,
     facts: items.length,
     cited: items.filter((x) => x.citations.length > 0).length,
   };

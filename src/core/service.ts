@@ -4,6 +4,7 @@ import type { Db } from './db.ts';
 import { norm, tx } from './db.ts';
 import { PHONETIC_VERSION, phoneticCodes } from './phonetic.ts';
 import { sortYear } from './dates.ts';
+import { birthNotSettled, possiblyLiving, type LifeEvent } from '../shared/living.ts';
 import type {
   Citation, DatasetInfo, Event, FamilyDoc, ParentLink, ParsedDate, Pedigree, PersonDoc, PersonRef, PlaceDoc, SourceDoc,
 } from '../shared/types.ts';
@@ -64,16 +65,47 @@ export function index(db: Db, datasetId: string): Index {
 
 // ---------- people
 // `surname` is read from the stored document rather than a column, so databases written before PersonRef had it need no migration.
-function rowToRef(r: any): PersonRef {
-  return { id: r.id, xref: r.xref, name: r.name, surname: typeof r.surname === 'string' && r.surname ? r.surname : null, sex: r.sex, birth: j<ParsedDate>(r.birth_json), death: j<ParsedDate>(r.death_json), deathRecorded: !!r.death_recorded };
+function rowToRef(r: any, living: Set<string>): PersonRef {
+  return { id: r.id, xref: r.xref, name: r.name, surname: typeof r.surname === 'string' && r.surname ? r.surname : null, sex: r.sex, birth: j<ParsedDate>(r.birth_json), death: j<ParsedDate>(r.death_json), deathRecorded: !!r.death_recorded, possiblyLiving: living.has(r.id) };
 }
 
 export function refs(db: Db, ids: string[]): Map<string, PersonRef> {
   const out = new Map<string, PersonRef>();
   if (!ids.length) return out;
   const rows = db.prepare(`SELECT id, xref, name, sex, birth_json, death_json, json_extract(doc, '$.names[0].surname') AS surname, EXISTS (SELECT 1 FROM json_each(doc, '$.events') WHERE json_extract(value, '$.tag') IN ('DEAT', 'BURI', 'CREM')) AS death_recorded FROM persons WHERE id IN (SELECT value FROM json_each(?))`).all(JSON.stringify([...new Set(ids)])) as any[];
-  for (const r of rows) out.set(r.id, rowToRef(r));
+  const living = livingAmong(db, ids);
+  for (const r of rows) out.set(r.id, rowToRef(r, living));
   return out;
+}
+
+/** The people among `ids` who may still be living. Gathers what the shared rule (src/shared/living.ts) needs and asks it. */
+export function livingAmong(db: Db, ids: string[], now: Date = new Date()): Set<string> {
+  const events = new Map<string, LifeEvent[]>();
+  const dataset = new Map<string, string>();
+  const load = (wanted: Iterable<string>) => {
+    const missing = [...new Set(wanted)].filter((id) => !events.has(id));
+    if (!missing.length) return;
+    for (const r of db.prepare(`SELECT id, dataset_id, json_extract(doc, '$.events') AS events FROM persons WHERE id IN (SELECT value FROM json_each(?))`).all(JSON.stringify(missing)) as any[]) {
+      events.set(r.id, JSON.parse(r.events));
+      dataset.set(r.id, r.dataset_id);
+    }
+  };
+  load(ids);
+  // Most people are settled by their own record. Only someone with no dated birth needs their families read.
+  const living = new Set([...events].filter(([, own]) => possiblyLiving({ events: own }, now) || birthNotSettled(own)).map(([id]) => id));
+  const open = [...living].filter((id) => birthNotSettled(events.get(id)!)).map((id) => {
+    const idx = index(db, dataset.get(id)!);
+    const families = (idx.partnerFams.get(id) ?? []).map((f) => idx.families.get(f)!);
+    const parents = (idx.parentsOf.get(id) ?? []).map((l) => l.parentId);
+    const others = [...families.flatMap((f) => [...f.partners, ...f.children]), ...(idx.childrenOf.get(id) ?? []).map((l) => l.childId)].filter((r) => r !== id);
+    return { id, families, parents, others };
+  });
+  load(open.flatMap((o) => [...o.parents, ...o.others]));
+  const births = (people: string[]) => people.flatMap((r) => events.get(r) ?? []).filter((e) => e.tag === 'BIRT').map((e) => e.date);
+  for (const o of open) {
+    if (!possiblyLiving({ events: [...events.get(o.id)!, ...o.families.flatMap((f) => f.events)], parentBirths: births(o.parents), partnerAndChildBirths: births(o.others) }, now)) living.delete(o.id);
+  }
+  return living;
 }
 
 export function personDoc(db: Db, id: string): { doc: PersonDoc; raw: string | null; datasetId: string } {
@@ -205,6 +237,7 @@ export function searchPeople(db: Db, p: SearchParams) {
     return { r, score: (exact ? 1000 : 0) + primaryHits * 10 - (dist ?? tol + 1), reasons, exact };
   }).sort((a, b) => b.score - a.score || a.r.name.localeCompare(b.r.name));
   const page = scored.slice(0, limit);
+  const living = livingAmong(db, page.map(({ r }) => r.id));
   const idx = index(db, p.datasetId);
   const relIds = page.flatMap(({ r }) => [
     ...(idx.parentsOf.get(r.id) ?? []).map((l) => l.parentId),
@@ -221,7 +254,7 @@ export function searchPeople(db: Db, p: SearchParams) {
       const doc = JSON.parse(docRow.doc) as PersonDoc;
       const birthPlace = doc.events.find((e) => e.tag === 'BIRT' && e.place)?.place?.raw ?? null;
       return {
-        person: rowToRef({ ...r, surname: doc.names[0]?.surname }),
+        person: rowToRef({ ...r, surname: doc.names[0]?.surname }, living),
         alternateNames: doc.names.slice(1).map((n) => n.full),
         birthPlace,
         parents: [...new Set((idx.parentsOf.get(r.id) ?? []).map((l) => l.parentId))].map((id) => rel.get(id)).filter(Boolean),

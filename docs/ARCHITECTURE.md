@@ -35,7 +35,7 @@ Two more ways in use the same core:
 | `src/core/rules.ts` | Deterministic research checks. |
 | `src/core/checkup.ts`, `src/core/checkupText.ts` | Tree checkup: sourced-fact counts, findings by person, review marks kept apart from imported data, the research to-do export. |
 | `src/core/geocode.ts` | Optional place lookup: allowlist, queue, cache, decisions. See `docs/GEOCODING.md`. |
-| `src/shared/living.ts` | The "possibly living" rule, shared by the UI and the MCP server. |
+| `src/shared/living.ts` | The "possibly living" rule. `livingAmong` in `src/core/service.ts` gathers a person's events, marriages and close relatives' births for it; the UI, the research to-do list and the MCP server all use that answer. |
 | `src/server/route.ts`, `src/server/routes/checkup.ts` | The API route table and dispatcher, shared by the HTTP server and the browser build. |
 | `src/server/http.ts` | What only a network server needs: Host and Origin checks, the client header, static files, response headers. |
 | `src/mcp/tree.ts` | Opens the file chosen for the MCP server (GEDCOM, zip or app database) lazily, and turns every failure into a sentence the user can act on. |

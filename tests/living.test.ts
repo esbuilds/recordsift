@@ -4,7 +4,7 @@ import { possiblyLiving } from '../src/shared/living.ts';
 import { parseDate } from '../src/core/dates.ts';
 
 const now = new Date(Date.UTC(2026, 11, 9));
-const p = (birth: string | null, deathRecorded = false) => possiblyLiving({ birth: birth ? parseDate(birth) : null, deathRecorded }, now);
+const p = (birth: string | null, deathRecorded = false) => possiblyLiving({ events: [{ tag: 'BIRT', date: birth ? parseDate(birth) : null }, ...(deathRecorded ? [{ tag: 'DEAT', date: null }] : [])] }, now);
 
 test('possibly living: 110-year rule, uncertain births err towards living', () => {
   assert.equal(p('1950'), true);

@@ -202,6 +202,8 @@ export interface PersonRef {
   death: ParsedDate | null;
   /** True when any death, burial or cremation event exists, dated or not. Used by the possibly-living rule. */
   deathRecorded: boolean;
+  /** Calculated by the shared rule in src/shared/living.ts from the whole record, marriages and close relatives included. */
+  possiblyLiving: boolean;
 }
 
 export interface Finding {

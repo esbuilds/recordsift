@@ -20,11 +20,13 @@ export interface LifeSubject {
   death?: ParsedDate | null;
   /** true when any death, burial or cremation event exists, dated or not. When absent, a dated death stands in for it. */
   deathRecorded?: boolean;
+  /** the shared rule's answer from the whole record; when absent, birth and death alone decide, which hides more, never less */
+  possiblyLiving?: boolean;
 }
 
-/** The shared 110-year rule applied to whatever life facts are at hand. An undated death that PersonRef cannot show errs towards living. */
+/** The shared rule's answer when the reference carries it, otherwise the same rule applied to whatever life facts are at hand. */
 export const isPossiblyLiving = (p: LifeSubject, now: Date = new Date()) =>
-  possiblyLiving({ birth: p.birth ?? null, deathRecorded: p.deathRecorded ?? (p.death !== null && p.death !== undefined) }, now);
+  p.possiblyLiving ?? possiblyLiving({ events: [{ tag: 'BIRT', date: p.birth ?? null }, ...(p.deathRecorded ?? !!p.death ? [{ tag: 'DEAT', date: p.death ?? null }] : [])] }, now);
 
 /** Life facts by person id, so the mask can decide about a person it is only given an id and a name for. */
 export interface LifeIndex {
@@ -38,8 +40,8 @@ export function lifeIndex(people: Iterable<LifeSubject> = [], now: Date = new Da
   const map = new Map<string, boolean>();
   const self: LifeIndex = {
     add: (more) => {
-      // A record that says a death is recorded wins over an earlier, thinner reference to the same person.
-      for (const p of more) if (!(map.get(p.id) === false && p.deathRecorded === undefined)) map.set(p.id, isPossiblyLiving(p, now));
+      // An answer from the full record wins over a thinner reference to the same person.
+      for (const p of more) if (!(map.get(p.id) === false && p.possiblyLiving === undefined && p.deathRecorded === undefined)) map.set(p.id, isPossiblyLiving(p, now));
       return self;
     },
     has: (id) => map.has(id),
@@ -56,7 +58,7 @@ const tag = (s: string) => {
   return (h >>> 0).toString(36).padStart(7, '0').slice(-6).toUpperCase();
 };
 
-const hasLife = (p: object): p is LifeSubject => 'birth' in p || 'death' in p || 'deathRecorded' in p;
+const hasLife = (p: object): p is LifeSubject => 'birth' in p || 'death' in p || 'deathRecorded' in p || 'possiblyLiving' in p;
 
 /**
  * `protection` is a level, or the older boolean (true = 'all'). `life` supplies life facts for the 'living' level;

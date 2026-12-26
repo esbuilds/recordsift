@@ -6,8 +6,7 @@ import type { Db } from './db.ts';
 import { getSetting, setSetting, tx } from './db.ts';
 import { APPROX_TOLERANCE } from './dates.ts';
 import { runRules } from './rules.ts';
-import { ServiceError, ancestorGenerations, datasetInfo, index, refs } from './service.ts';
-import { possiblyLiving } from '../shared/living.ts';
+import { ServiceError, ancestorGenerations, datasetInfo, index, livingAmong, refs } from './service.ts';
 import type { Event, FamilyDoc, ParsedDate, PersonDoc, PersonRef } from '../shared/types.ts';
 import {
   CHECKUP_RULES, CHECKUP_RULE_TEXT, FACT_STATUSES, FACT_STATUS_TEXT, FINDING_STATUSES, FINDING_STATUS_TEXT, LOOK_FOR, NOTE_MAX,
@@ -35,7 +34,6 @@ interface Scan {
   byKey: Map<string, string>;
   personFacts: Map<string, string[]>;
   familyFacts: Map<string, string[]>;
-  deathRecorded: Set<string>;
   findings: Omit<CheckupFinding, 'status' | 'note'>[];
   totals: { facts: number; cited: number; personFacts: number; familyFacts: number; wholePeople: number; wholeFamilies: number };
 }
@@ -47,7 +45,7 @@ function scan(db: Db, datasetId: string): Scan {
   if (hit?.stamp === idx.stamp) return hit;
   const s: Scan = {
     stamp: idx.stamp, people: [], facts: new Map(), byKey: new Map(), personFacts: new Map(), familyFacts: new Map(),
-    deathRecorded: new Set(), findings: [], totals: { facts: 0, cited: 0, personFacts: 0, familyFacts: 0, wholePeople: 0, wholeFamilies: 0 },
+    findings: [], totals: { facts: 0, cited: 0, personFacts: 0, familyFacts: 0, wholePeople: 0, wholeFamilies: 0 },
   };
   const add = (events: Event[], bucket: Map<string, string[]>, ownerId: string) => {
     const keys = factKeys(datasetId, events);
@@ -70,7 +68,6 @@ function scan(db: Db, datasetId: string): Scan {
     s.people.push(p.id);
     s.totals.personFacts += add(p.events, s.personFacts, p.id);
     if (p.citations.length) s.totals.wholePeople++;
-    if (p.events.some((e) => e.tag === 'DEAT' || e.tag === 'BURI' || e.tag === 'CREM')) s.deathRecorded.add(p.id);
   }
   for (const f of idx.families.values() as Iterable<FamilyDoc>) {
     s.totals.familyFacts += add(f.events, s.familyFacts, f.id);
@@ -402,7 +399,8 @@ export function researchLog(db: Db, p: LogParams): { rows: LogRow[]; meta: LogMe
   const theories = [...factMarks.values()].filter((r) => r.status === 'working_theory' && s.byKey.has(r.key)).map((r) => ({ fact: s.facts.get(s.byKey.get(r.key)!)!, note: r.note }));
   const ownersOf = (f: CheckupFact) => (f.ownerKind === 'person' ? [f.ownerId] : idx.families.get(f.ownerId)?.partners ?? []);
   const people = refs(db, [...open.flatMap((f) => f.personIds), ...theories.flatMap((t) => ownersOf(t.fact))]);
-  const living = (id: string) => possiblyLiving({ birth: people.get(id)?.birth ?? null, deathRecorded: s.deathRecorded.has(id) }, now);
+  const mayLive = livingAmong(db, [...people.keys()], now);
+  const living = (id: string) => mayLive.has(id);
   const logFact = (id: string) => { const f = s.facts.get(id); return f ? [{ tag: f.tag, label: f.label, date: f.date, place: f.place, citations: f.citations }] : []; };
   const who = (id: string | undefined) => ({ personId: id ?? '', personXref: (id && people.get(id)?.xref) || '', personName: (id && people.get(id)?.name) || '' });
 
