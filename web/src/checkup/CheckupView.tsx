@@ -251,7 +251,7 @@ export function CheckupView({ datasetId, selectedId, onSelect, onEvidence, versi
             <span className="num">{log.rows.length}</span> {log.rows.length === 1 ? 'item' : 'items'} will be listed ({plural(log.meta.open, 'open finding', 'open findings')}, {plural(log.meta.workingTheories, 'working theory', 'working theories')}).{' '}
             {includeLiving
               ? 'People who may still be living are included. Think before you share the file.'
-              : `${plural(log.meta.excludedLiving, 'item is', 'items are')} left out because a person named in ${log.meta.excludedLiving === 1 ? 'it' : 'them'} may still be living: no death or burial is recorded, and the birth is within the last 110 years or not recorded.`}
+              : `${plural(log.meta.excludedLiving, 'item is', 'items are')} left out because a person named in ${log.meta.excludedLiving === 1 ? 'it' : 'them'} may still be living: no death or burial is recorded, and their dates do not show a birth more than 110 years ago.`}
             {m.on ? ' Names, places, exact dates and notes will be masked in the file.' : ''}
           </p>
         )}

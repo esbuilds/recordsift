@@ -101,7 +101,7 @@ function preamble(meta: LogMeta, m: LogMask): string[] {
     `${meta.open} open ${meta.open === 1 ? 'finding' : 'findings'} and ${meta.workingTheories} working ${meta.workingTheories === 1 ? 'theory' : 'theories'}.`,
     meta.includeLiving
       ? 'People who may still be living are included.'
-      : `People who may still be living are left out (${meta.excludedLiving} ${meta.excludedLiving === 1 ? 'item' : 'items'} not listed). A person counts as possibly living unless a death or burial is recorded or the birth is more than 110 years ago.`,
+      : `People who may still be living are left out (${meta.excludedLiving} ${meta.excludedLiving === 1 ? 'item' : 'items'} not listed). A person counts as possibly living unless a death or burial is recorded or their dates show a birth more than 110 years ago.`,
     ...(m.on ? ['Privacy mode was on: names, places, exact dates and notes are masked.'] : []),
   ];
 }

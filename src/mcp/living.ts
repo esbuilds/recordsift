@@ -1,6 +1,5 @@
 // Keeps people who may still be alive out of MCP tool results, because those results go to an AI provider.
-// The rule itself is the shared one in src/shared/living.ts (no death, burial or cremation recorded, and the
-// latest possible birth less than 110 years ago; an unknown birth counts as possibly living).
+// The rule itself is the shared one in src/shared/living.ts.
 //
 // What is withheld:
 //   - a possibly-living person anywhere in a result becomes { id, withheld: 'possibly living' }: no name, dates or sex;
@@ -10,13 +9,12 @@
 // What this cannot do: free text written about a deceased person (a note, an obituary transcript) may name
 // living relatives. That text is imported as written and is not parsed for names. The tool notice says so.
 import type { Db } from '../core/db.ts';
-import { index } from '../core/service.ts';
-import { possiblyLiving, LIVING_YEARS } from '../shared/living.ts';
-import type { ParsedDate, PersonDoc } from '../shared/types.ts';
+import { index, livingAmong } from '../core/service.ts';
+import { LIVING_YEARS } from '../shared/living.ts';
 
 export const WITHHELD = 'possibly living';
 export const PLACEHOLDER = '[possibly living person]';
-export const LIVING_RULE = `A person is treated as possibly living when no death, burial or cremation is recorded and their latest possible birth is less than ${LIVING_YEARS} years ago. An unknown or open-ended birth date counts as possibly living: missing evidence is not evidence of death.`;
+export const LIVING_RULE = `A person is treated as possibly living when no death, burial or cremation is recorded and their latest possible birth is less than ${LIVING_YEARS} years ago. With no birth date, a birth is inferred only when every dated event of theirs and every dated birth of a parent, partner or child is that old. Anything vague, conflicting or missing counts as possibly living.`;
 
 export interface LivingIndex {
   /** person id -> every recorded name (primary first), for every possibly-living person */
@@ -25,7 +23,6 @@ export interface LivingIndex {
   families: Set<string>;
 }
 
-const DEATH_TAGS = new Set(['DEAT', 'BURI', 'CREM']);
 const cache = new Map<string, { stamp: string; idx: LivingIndex }>();
 
 /** Possibly-living people and the family records they are partners in, for one dataset. Cached until the dataset is re-imported. */
@@ -37,36 +34,17 @@ export function livingIndex(db: Db, datasetId: string, now: Date = new Date()): 
   if (hit?.stamp === stamp) return hit.idx;
   const people = new Map<string, string[]>();
   const rows = db.prepare(`
-    SELECT id, name, birth_json,
-      (SELECT json_group_array(json_extract(n.value, '$.full')) FROM json_each(doc, '$.names') n) AS names,
-      (SELECT count(*) FROM json_each(doc, '$.events') e WHERE json_extract(e.value, '$.tag') IN ('DEAT','BURI','CREM')) AS deaths,
-      (SELECT count(*) FROM json_each(doc, '$.events') e WHERE json_extract(e.value, '$.tag') = 'BIRT') AS births
+    SELECT id, name, (SELECT json_group_array(json_extract(n.value, '$.full')) FROM json_each(doc, '$.names') n) AS names
     FROM persons WHERE dataset_id = ?`).all(datasetId) as any[];
+  const living = livingAmong(db, rows.map((r) => r.id), now);
   for (const r of rows) {
-    if (Number(r.deaths) > 0) continue;
-    let living: boolean;
-    if (Number(r.births) > 1) {
-      // Conflicting births: possibly living if any of them allows it.
-      const doc = JSON.parse((db.prepare('SELECT doc FROM persons WHERE id = ?').get(r.id) as any).doc) as PersonDoc;
-      living = doc.events.filter((e) => e.tag === 'BIRT').some((e) => possiblyLiving({ birth: e.date, deathRecorded: false }, now));
-    } else {
-      living = possiblyLiving({ birth: typeof r.birth_json === 'string' ? (JSON.parse(r.birth_json) as ParsedDate) : null, deathRecorded: false }, now);
-    }
-    if (living) people.set(r.id, [...new Set([r.name, ...(JSON.parse(r.names ?? '[]') as unknown[])].filter((n): n is string => typeof n === 'string'))]);
+    if (living.has(r.id)) people.set(r.id, [...new Set([r.name, ...(JSON.parse(r.names ?? '[]') as unknown[])].filter((n): n is string => typeof n === 'string'))]);
   }
   const families = new Set<string>();
   for (const [id, f] of base.families) if (f.partners.some((p) => people.has(p))) families.add(id);
   const idx = { people, families };
   cache.set(datasetId, { stamp, idx });
   return idx;
-}
-
-/** Same test for a document in hand (used by tests and by callers that already hold the record). */
-export function docPossiblyLiving(doc: PersonDoc, now: Date = new Date()): boolean {
-  if (doc.events.some((e) => DEATH_TAGS.has(e.tag))) return false;
-  const births = doc.events.filter((e) => e.tag === 'BIRT');
-  if (!births.length) return possiblyLiving({ birth: null, deathRecorded: false }, now);
-  return births.some((e) => possiblyLiving({ birth: e.date, deathRecorded: false }, now));
 }
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

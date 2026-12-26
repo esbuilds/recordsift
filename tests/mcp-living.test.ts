@@ -10,8 +10,8 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { openDb, commitImport } from '../src/core/db.ts';
 import { parseGedcom } from '../src/core/gedcom.ts';
 import { buildServer, envIncludeLiving } from '../src/mcp/server.ts';
-import { livingIndex, redact, docPossiblyLiving, PLACEHOLDER } from '../src/mcp/living.ts';
-import { personDoc } from '../src/core/service.ts';
+import { livingIndex, redact, PLACEHOLDER } from '../src/mcp/living.ts';
+import { livingAmong, personDoc } from '../src/core/service.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'recordsift-living-'));
 const dbPath = join(dir, 'recordsift.db');
@@ -51,8 +51,8 @@ test('the living index applies the shared 110-year rule to every person', () => 
   assert.deepEqual(idx.people.get('ds_test:I19'), ['Daniel Okafor', 'Daniel Eze'], 'alternate names are known, so they can be removed from sentences too');
   // A family record is withheld when any partner in it is possibly living.
   assert.deepEqual([...idx.families].sort(), ['ds_test:fam:F0', 'ds_test:fam:F12']);
-  // The SQL path and the per-document path agree for all 30 people.
-  for (const r of db.prepare('SELECT id FROM persons').all() as { id: string }[]) assert.equal(docPossiblyLiving(personDoc(db, r.id).doc), idx.people.has(r.id), r.id);
+  // Asking about one person at a time gives the same answer as asking about all 30 together.
+  for (const r of db.prepare('SELECT id FROM persons').all() as { id: string }[]) assert.equal(livingAmong(db, [r.id]).has(r.id), idx.people.has(r.id), r.id);
   // Far enough in the future nobody in the demo is possibly living except those with no usable birth date.
   const later = livingIndex(db, 'ds_test', new Date(Date.UTC(2200, 0, 1)));
   assert.ok(later.people.size < idx.people.size);

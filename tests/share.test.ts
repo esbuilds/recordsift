@@ -26,7 +26,7 @@ const ROOT = id('I1'), COUSIN = id('I20'), DEPTH = 4;
 
 // ---------- what must never appear: everything recorded about each possibly-living person
 const DEATH = new Set(['DEAT', 'BURI', 'CREM']);
-const living = parsed.persons.filter((p) => possiblyLiving({ birth: p.events.find((e) => e.tag === 'BIRT')?.date ?? null, deathRecorded: p.events.some((e) => DEATH.has(e.tag)) }));
+const living = parsed.persons.filter((p) => possiblyLiving({ events: p.events }));
 const others = parsed.persons.filter((p) => !living.includes(p));
 const placeRaw = new Map(parsed.places.map((p) => [p.id, p.raw]));
 const otherSurnames = new Set(others.map((p) => p.names[0].surname));

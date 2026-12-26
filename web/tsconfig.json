@@ -12,6 +12,7 @@
     "src",
     "../tests/browser.test.ts",
     "../tests/checkup.test.ts",
+    "../tests/living-inferred.test.ts",
     "../tests/share.test.ts",
     "../tests/web-helpers.test.ts"
   ]

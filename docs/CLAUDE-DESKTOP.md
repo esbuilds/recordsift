@@ -72,7 +72,7 @@ Some things to keep in mind when reading the answers:
 
 ## Living people
 
-By default the extension withholds anyone who may still be living. The rule: no death, burial or cremation is recorded for them, and their latest possible birth is less than 110 years ago. Someone with no birth date and no death recorded counts as possibly living.
+By default the extension withholds anyone who may still be living. The rule: no death, burial or cremation is recorded for them, and their latest possible birth is less than 110 years ago. Someone with no birth date and no death recorded counts as possibly living, unless they took part in a dated event that shows they were born at least 110 years ago, such as a marriage in 1850. That only applies when every date on their record, and every recorded birth of a parent, partner or child, is that old too. A recent, open-ended or unreadable date keeps them withheld.
 
 Two consequences:
 
